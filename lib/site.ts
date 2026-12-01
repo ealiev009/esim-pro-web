@@ -1,9 +1,9 @@
 export const site = {
   name: "ESIM PRO",
   brand: "ESIM PRO",
-  domain: "esimpro.io",
-  url: "https://esimpro.io",
-  supportEmail: "support@esimpro.io",
+  domain: "esimpro.pro",
+  url: "https://esimpro.pro",
+  supportEmail: "support@esimpro.pro",
   companyName: process.env.NEXT_PUBLIC_COMPANY_NAME || "Concierge Pro MMC",
   companyPlace: "Baku, Azerbaijan",
   companyVoen: process.env.NEXT_PUBLIC_COMPANY_VOEN || "1703105141",
