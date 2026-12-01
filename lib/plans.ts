@@ -1,5 +1,11 @@
 import type { Locale } from "@/lib/i18n";
 
+export type PlanTier = {
+  dataGb: number;
+  days: number;
+  priceUsd: number;
+};
+
 export type Plan = {
   id: string;
   names: Record<Locale, string>;
@@ -7,27 +13,43 @@ export type Plan = {
   dataGb: number;
   days: number;
   priceUsd: number;
+  tiers: PlanTier[];
 };
 
+function plan(id: string, names: Record<Locale, string>, tiers: PlanTier[], detail?: Record<Locale, string>): Plan {
+  const from = tiers.reduce((cheapest, tier) => (tier.priceUsd < cheapest.priceUsd ? tier : cheapest), tiers[0]);
+  return { id, names, detail, tiers, dataGb: from.dataGb, days: from.days, priceUsd: from.priceUsd };
+}
+
 export const plans: Plan[] = [
-  { id: "ae", dataGb: 5, days: 15, priceUsd: 12.9, names: { ru: "ОАЭ", en: "UAE", az: "BƏƏ" } },
-  { id: "tr", dataGb: 5, days: 15, priceUsd: 8.9, names: { ru: "Турция", en: "Turkey", az: "Türkiyə" } },
-  { id: "qa", dataGb: 3, days: 15, priceUsd: 11.9, names: { ru: "Катар", en: "Qatar", az: "Qətər" } },
-  { id: "ge", dataGb: 5, days: 15, priceUsd: 7.9, names: { ru: "Грузия", en: "Georgia", az: "Gürcüstan" } },
-  { id: "kz", dataGb: 5, days: 15, priceUsd: 9.9, names: { ru: "Казахстан", en: "Kazakhstan", az: "Qazaxıstan" } },
-  { id: "sa", dataGb: 5, days: 15, priceUsd: 12.5, names: { ru: "Саудовская Аравия", en: "Saudi Arabia", az: "Səudiyyə Ərəbistanı" } },
-  { id: "vn", dataGb: 8, days: 15, priceUsd: 9.5, names: { ru: "Вьетнам", en: "Vietnam", az: "Vyetnam" } },
-  { id: "th", dataGb: 8, days: 15, priceUsd: 9.9, names: { ru: "Таиланд", en: "Thailand", az: "Tailand" } },
-  {
-    id: "eu",
-    dataGb: 10,
-    days: 30,
-    priceUsd: 18.9,
-    names: { ru: "Европа", en: "Europe", az: "Avropa" },
-    detail: {
-      ru: "30+ стран одним пакетом",
-      en: "30+ countries in one plan",
-      az: "Bir paketdə 30+ ölkə",
-    },
-  },
+  plan("ae", { ru: "ОАЭ", en: "UAE", az: "BƏƏ" }, [
+    { dataGb: 1, days: 7, priceUsd: 2.99 },
+    { dataGb: 3, days: 15, priceUsd: 6.5 },
+    { dataGb: 5, days: 30, priceUsd: 9.5 },
+  ]),
+  plan("tr", { ru: "Турция", en: "Turkey", az: "Türkiyə" }, [
+    { dataGb: 1, days: 7, priceUsd: 1.99 },
+    { dataGb: 3, days: 15, priceUsd: 3.99 },
+    { dataGb: 5, days: 30, priceUsd: 6.5 },
+  ]),
+  plan("qa", { ru: "Катар", en: "Qatar", az: "Qətər" }, [
+    { dataGb: 1, days: 7, priceUsd: 3.5 },
+    { dataGb: 3, days: 15, priceUsd: 6.99 },
+    { dataGb: 5, days: 30, priceUsd: 10.5 },
+  ]),
+  plan("az", { ru: "Азербайджан", en: "Azerbaijan", az: "Azərbaycan" }, [
+    { dataGb: 1, days: 7, priceUsd: 2.5 },
+    { dataGb: 3, days: 15, priceUsd: 4.5 },
+    { dataGb: 5, days: 30, priceUsd: 6.5 },
+  ]),
+  plan("vn", { ru: "Вьетнам", en: "Vietnam", az: "Vyetnam" }, [
+    { dataGb: 1, days: 7, priceUsd: 1.5 },
+    { dataGb: 3, days: 15, priceUsd: 3.5 },
+    { dataGb: 5, days: 30, priceUsd: 4.99 },
+  ]),
+  plan("th", { ru: "Таиланд", en: "Thailand", az: "Tailand" }, [
+    { dataGb: 1, days: 7, priceUsd: 1.5 },
+    { dataGb: 3, days: 15, priceUsd: 3.5 },
+    { dataGb: 5, days: 30, priceUsd: 5.5 },
+  ]),
 ];

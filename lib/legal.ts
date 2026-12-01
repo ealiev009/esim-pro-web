@@ -16,7 +16,7 @@ const termsRu: LegalBlock[] = [
   {
     title: "2. Кто оказывает услугу",
     paragraphs: [
-      "Сервис оказывает Travel PRO LLC, Баку, Азербайджан, под брендом ESIM PRO. Юридический адрес, VÖEN и регистрационные сведения публикуются в подвале сайта esimpro.com и направляются по запросу на support@esimpro.com.",
+      "Сервис оказывает Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, под брендом ESIM PRO. Эти реквизиты опубликованы в подвале сайта esimpro.com и направляются по запросу на support@esimpro.com.",
       "По вопросам заказа, установки и ваучеров пишите на support@esimpro.com.",
     ],
   },
@@ -75,7 +75,7 @@ const privacyRu: LegalBlock[] = [
   {
     title: "1. Кто отвечает за данные",
     paragraphs: [
-      "Оператор персональных данных сервиса ESIM PRO — Travel PRO LLC, Баку, Азербайджан, сайт esimpro.com. По вопросам данных пишите на support@esimpro.com. VÖEN и адрес опубликованы в подвале сайта.",
+      "Оператор персональных данных сервиса ESIM PRO — Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, сайт esimpro.com. По вопросам данных пишите на support@esimpro.com. Реквизиты опубликованы в подвале сайта.",
     ],
   },
   {
@@ -139,7 +139,7 @@ const termsEn: LegalBlock[] = [
   {
     title: "2. Who provides it",
     paragraphs: [
-      "The service is provided by Travel PRO LLC, Baku, Azerbaijan, under the ESIM PRO brand. The registered address, VÖEN and registration details are published in the footer of esimpro.com and sent on request to support@esimpro.com.",
+      "The service is provided by Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, under the ESIM PRO brand. These details are published in the footer of esimpro.com and sent on request to support@esimpro.com.",
       "For orders, installation, and vouchers, email support@esimpro.com.",
     ],
   },
@@ -198,7 +198,7 @@ const privacyEn: LegalBlock[] = [
   {
     title: "1. Who is responsible",
     paragraphs: [
-      "The controller for the ESIM PRO service is Travel PRO LLC, Baku, Azerbaijan, website esimpro.com. For privacy questions, email support@esimpro.com. The VÖEN and address are published in the site footer.",
+      "The controller for the ESIM PRO service is Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, website esimpro.com. For privacy questions, email support@esimpro.com. These details are published in the site footer.",
     ],
   },
   {
@@ -262,7 +262,7 @@ const termsAz: LegalBlock[] = [
   {
     title: "2. Xidməti kim göstərir",
     paragraphs: [
-      "Xidməti Travel PRO LLC, Bakı, Azərbaycan, ESIM PRO brendi altında göstərir. Hüquqi ünvan, VÖEN və qeydiyyat məlumatları esimpro.com saytının altbilgisində dərc olunur və sorğu ilə support@esimpro.com ünvanına göndərilir.",
+      "Xidməti Concierge Pro MMC, Bakı, Azərbaycan, VÖEN 1703105141, ESIM PRO brendi altında göstərir. Bu rekvizitlər esimpro.com saytının altbilgisində dərc olunur və sorğu ilə support@esimpro.com ünvanına göndərilir.",
       "Sifariş, quraşdırma və vauçerlər barədə support@esimpro.com ünvanına yazın.",
     ],
   },
@@ -321,7 +321,7 @@ const privacyAz: LegalBlock[] = [
   {
     title: "1. Məlumatlara kim cavabdehdir",
     paragraphs: [
-      "ESIM PRO xidmətinin fərdi məlumat operatoru Travel PRO LLC-dir, Bakı, Azərbaycan, sayt esimpro.com. Məlumat məsələləri üçün support@esimpro.com ünvanına yazın. VÖEN və ünvan saytın altbilgisində dərc olunur.",
+      "ESIM PRO xidmətinin fərdi məlumat operatoru Concierge Pro MMC-dir, Bakı, Azərbaycan, VÖEN 1703105141, sayt esimpro.com. Məlumat məsələləri üçün support@esimpro.com ünvanına yazın. Rekvizitlər saytın altbilgisində dərc olunur.",
     ],
   },
   {
@@ -392,7 +392,7 @@ const refundRu: LegalBlock[] = [
   {
     title: "3. Как рассматривается обращение",
     paragraphs: [
-      "Travel PRO LLC, Баку, Азербайджан, рассматривает обращение в течение 10 рабочих дней. Мы проверяем статус профиля у поставщика связи: не установлен, не активирован и без расхода трафика.",
+      "Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, рассматривает обращение в течение 10 рабочих дней. Мы проверяем статус профиля у поставщика связи: не установлен, не активирован и без расхода трафика.",
       "Одобренный возврат отправляется на ту же банковскую карту, которой оплачен заказ. Срок зачисления определяет банк-эмитент, обычно до 10 рабочих дней после нашего подтверждения. Напишите на support@esimpro.com, если срок прошёл, а суммы на карте нет.",
     ],
   },
@@ -423,7 +423,7 @@ const refundEn: LegalBlock[] = [
   {
     title: "3. How a request is reviewed",
     paragraphs: [
-      "Travel PRO LLC, Baku, Azerbaijan, reviews the request within 10 business days. We check the profile with the connectivity partner: not installed, not activated, and with no data used.",
+      "Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, reviews the request within 10 business days. We check the profile with the connectivity partner: not installed, not activated, and with no data used.",
       "An approved refund is sent to the same bank card that paid for the order. The card issuer sets the posting time, usually up to 10 business days after our confirmation. Email support@esimpro.com if that time has passed and the amount is not on the card.",
     ],
   },
@@ -454,7 +454,7 @@ const refundAz: LegalBlock[] = [
   {
     title: "3. Müraciət necə baxılır",
     paragraphs: [
-      "Travel PRO LLC, Bakı, Azərbaycan, müraciətə 10 iş günü ərzində baxır. Profilin statusunu əlaqə tərəfdaşında yoxlayırıq: quraşdırılmayıb, aktiv edilməyib və trafik sərf olunmayıb.",
+      "Concierge Pro MMC, Bakı, Azərbaycan, VÖEN 1703105141, müraciətə 10 iş günü ərzində baxır. Profilin statusunu əlaqə tərəfdaşında yoxlayırıq: quraşdırılmayıb, aktiv edilməyib və trafik sərf olunmayıb.",
       "Təsdiqlənmiş geri qaytarma sifarişi ödəmiş həmin bank kartına göndərilir. Karta düşmə müddətini emitent bank müəyyən edir, adətən təsdiqimizdən sonra 10 iş gününədək. Müddət keçibsə və məbləğ kartda yoxdursa, support@esimpro.com ünvanına yazın.",
     ],
   },

@@ -55,7 +55,17 @@ export function Destinations() {
                     </span>
                   </p>
                 </div>
-                {plan.detail ? <p className="mt-4 text-sm text-[#F59E0B]">{plan.detail[locale]}</p> : <div className="mt-4" />}
+                <ul className="mt-4 space-y-2">
+                  {plan.tiers.map((tier) => (
+                    <li key={`${tier.dataGb}-${tier.days}`} className="flex items-center justify-between gap-3 rounded-2xl border border-[#25303D] bg-[#1E2732] px-3 py-2 text-sm">
+                      <span className="text-[#F8FAFC]">
+                        {formatData(tier.dataGb, locale)} · {formatDays(tier.days, locale)}
+                      </span>
+                      <span className="font-extrabold text-[#F59E0B]">{formatPrice(tier.priceUsd, locale)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#10B981]">{t.plans.cardPay}</p>
                 <button
                   type="button"
                   onClick={() => setSelected(plan)}

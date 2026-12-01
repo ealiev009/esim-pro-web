@@ -46,11 +46,9 @@ export function Footer() {
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#94A3B8]">{t.footer.operator}</p>
           <p className="mt-3 text-sm font-semibold text-[#F8FAFC]">{site.companyName}</p>
           <p className="mt-1 text-sm text-[#94A3B8]">{site.companyPlace}</p>
-          {voen ? (
-            <p className="mt-2 text-sm text-[#94A3B8]">
-              {t.footer.voen} {voen}
-            </p>
-          ) : null}
+          <p className="mt-2 text-sm text-[#F8FAFC]">
+            {t.footer.voen}: {voen}
+          </p>
           <a className="mt-3 block text-sm font-semibold text-[#10B981]" href={`mailto:${site.supportEmail}`}>
             {site.supportEmail}
           </a>

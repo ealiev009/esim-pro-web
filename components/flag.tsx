@@ -75,6 +75,17 @@ function FlagSvg({ id }: { id: string }) {
           <path fill="#FFCD00" d="m12 3.4 1.16 3.4h3.58l-2.9 2.1 1.1 3.4L12 10.3 8.06 12.3l1.1-3.4-2.9-2.1h3.58z" />
         </svg>
       );
+    case "az":
+      return (
+        <svg viewBox="0 0 24 16" className={shell}>
+          <rect width="24" height="5.34" fill="#00B5E2" />
+          <rect y="5.34" width="24" height="5.32" fill="#EF3340" />
+          <rect y="10.66" width="24" height="5.34" fill="#509E2F" />
+          <circle cx="11" cy="8" r="2.1" fill="#fff" />
+          <circle cx="11.7" cy="8" r="1.7" fill="#EF3340" />
+          <path fill="#fff" d="m14.2 8 .55-.7.15.75.75.05-.58.5.2.72-.67-.38-.62.4.18-.73-.58-.48.74.08z" />
+        </svg>
+      );
     case "th":
       return (
         <svg viewBox="0 0 24 16" className={shell}>
