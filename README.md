@@ -1,8 +1,8 @@
 # ESIM PRO
 
-Маркетинговый сайт [esimpro.com](https://esimpro.com): одностраничный лендинг на Next.js (App Router) и Tailwind CSS, плюс страницы `/terms` и `/privacy` для карточек App Store и Google Play.
+Маркетинговый сайт [esimpro.io](https://esimpro.io): одностраничный лендинг на Next.js (App Router) и Tailwind CSS, плюс страницы `/terms` и `/privacy` для карточек App Store и Google Play.
 
-Языки интерфейса: RU (по умолчанию), EN, AZ. Для прямой ссылки добавьте `?lang=en` или `?lang=az`, например `https://esimpro.com/privacy?lang=en`.
+Языки интерфейса: RU (по умолчанию), EN, AZ. Для прямой ссылки добавьте `?lang=en` или `?lang=az`, например `https://esimpro.io/privacy?lang=en`.
 
 ## Локальный запуск
 
@@ -27,9 +27,9 @@ npm run start
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | Номер WhatsApp для блока партнёров, только цифры, без `+` |
 | `NEXT_PUBLIC_APK_URL` | Прямая ссылка на Android APK. Файл можно положить в `public/esimpro.apk` и указать `/esimpro.apk` |
 
-Пока номер WhatsApp пустой, кнопка открывает письмо на `support@esimpro.com`. Пока ссылка на APK пустая, кнопка объясняет, что сборку можно запросить в поддержке.
+Пока номер WhatsApp пустой, кнопка открывает письмо на `support@esimpro.io`. Пока ссылка на APK пустая, кнопка объясняет, что сборку можно запросить в поддержке.
 
-Перед модерацией приложений добавьте в `/terms` и `/privacy` юридический адрес и регистрационный номер. Сейчас они выдаются по запросу на `support@esimpro.com`.
+Перед модерацией приложений добавьте в `/terms` и `/privacy` юридический адрес и регистрационный номер. Сейчас они выдаются по запросу на `support@esimpro.io`.
 
 ## GitHub и Vercel
 
@@ -43,6 +43,6 @@ git push -u origin main
 
 3. В [Vercel](https://vercel.com/new) импортируйте репозиторий. Framework Preset: Next.js. Root Directory оставьте корнем проекта.
 4. Добавьте переменные окружения и задеплойте.
-5. В настройках проекта Vercel подключите домен `esimpro.com` и пропишите DNS у регистратора так, как покажет Vercel.
+5. В настройках проекта Vercel подключите домен `esimpro.io` и пропишите DNS у регистратора так, как покажет Vercel.
 
 Цены на сайте — стартовые пакеты в USD. Итоговая цена и покрытие подтверждаются в приложении до оплаты.

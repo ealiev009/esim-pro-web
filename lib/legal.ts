@@ -9,15 +9,15 @@ const termsRu: LegalBlock[] = [
   {
     title: "1. Сервис",
     paragraphs: [
-      "ESIM PRO — сервис цифровой SIM-карты. Сайт esimpro.com и мобильное приложение позволяют выбрать пакет мобильного интернета для поездки, оплатить его картой или активировать ваучер турагентства и установить профиль eSIM на совместимый телефон.",
+      "ESIM PRO — сервис цифровой SIM-карты. Сайт esimpro.io и мобильное приложение позволяют выбрать пакет мобильного интернета для поездки, оплатить его картой или активировать ваучер турагентства и установить профиль eSIM на совместимый телефон.",
       "Пакет даёт мобильный интернет. Обычные голосовые минуты и SMS в него не входят, если это прямо не указано на экране оплаты.",
     ],
   },
   {
     title: "2. Кто оказывает услугу",
     paragraphs: [
-      "Сервис оказывает Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, под брендом ESIM PRO. Эти реквизиты опубликованы в подвале сайта esimpro.com и направляются по запросу на support@esimpro.com.",
-      "По вопросам заказа, установки и ваучеров пишите на support@esimpro.com.",
+      "Сервис оказывает Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, под брендом ESIM PRO. Эти реквизиты опубликованы в подвале сайта esimpro.io и направляются по запросу на support@esimpro.io.",
+      "По вопросам заказа, установки и ваучеров пишите на support@esimpro.io.",
     ],
   },
   {
@@ -51,8 +51,8 @@ const termsRu: LegalBlock[] = [
   {
     title: "7. Возвраты",
     paragraphs: [
-      "Неактивированный ваучер и оплаченный пакет, профиль которого ещё не установлен на телефон, можно вернуть. Напишите на support@esimpro.com в течение 14 дней с покупки.",
-      "После успешной установки профиля цифровая услуга считается оказанной, и плата не возвращается. Исключение — установка не удалась по нашей вине, а профиль так и не был использован. Подробный порядок опубликован на https://esimpro.com/refund. Срок зачисления возврата на карту зависит от банка.",
+      "Неактивированный ваучер и оплаченный пакет, профиль которого ещё не установлен на телефон, можно вернуть. Напишите на support@esimpro.io в течение 14 дней с покупки.",
+      "После успешной установки профиля цифровая услуга считается оказанной, и плата не возвращается. Исключение — установка не удалась по нашей вине, а профиль так и не был использован. Подробный порядок опубликован на https://esimpro.io/refund. Срок зачисления возврата на карту зависит от банка.",
     ],
   },
   {
@@ -65,8 +65,8 @@ const termsRu: LegalBlock[] = [
   {
     title: "9. Изменения и контакты",
     paragraphs: [
-      "Новая редакция публикуется на https://esimpro.com/terms и применяется к покупкам после публикации. К уже оплаченному пакету применяются условия на момент покупки, если изменение не требуется по закону.",
-      "Поддержка: support@esimpro.com. Сайт: https://esimpro.com.",
+      "Новая редакция публикуется на https://esimpro.io/terms и применяется к покупкам после публикации. К уже оплаченному пакету применяются условия на момент покупки, если изменение не требуется по закону.",
+      "Поддержка: support@esimpro.io. Сайт: https://esimpro.io.",
     ],
   },
 ];
@@ -75,7 +75,7 @@ const privacyRu: LegalBlock[] = [
   {
     title: "1. Кто отвечает за данные",
     paragraphs: [
-      "Оператор персональных данных сервиса ESIM PRO — Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, сайт esimpro.com. По вопросам данных пишите на support@esimpro.com. Реквизиты опубликованы в подвале сайта.",
+      "Оператор персональных данных сервиса ESIM PRO — Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, сайт esimpro.io. По вопросам данных пишите на support@esimpro.io. Реквизиты опубликованы в подвале сайта.",
     ],
   },
   {
@@ -115,7 +115,7 @@ const privacyRu: LegalBlock[] = [
   {
     title: "7. Ваши права",
     paragraphs: [
-      "Можно запросить копию данных, исправление, удаление или ограничение обработки, а также возразить против обработки, которая основана на нашем законном интересе. Запрос отправляйте на support@esimpro.com. Мы можем попросить подтвердить, что ящик принадлежит вам.",
+      "Можно запросить копию данных, исправление, удаление или ограничение обработки, а также возразить против обработки, которая основана на нашем законном интересе. Запрос отправляйте на support@esimpro.io. Мы можем попросить подтвердить, что ящик принадлежит вам.",
       "Если закон вашей страны даёт право обратиться к надзорному органу, этот путь остаётся открытым.",
     ],
   },
@@ -123,7 +123,7 @@ const privacyRu: LegalBlock[] = [
     title: "8. Дети и обновления",
     paragraphs: [
       "Сервис не предназначен для детей младше 18 лет, и мы сознательно не собираем их данные.",
-      "Новая редакция политики публикуется на https://esimpro.com/privacy. Дата редакции указана вверху страницы.",
+      "Новая редакция политики публикуется на https://esimpro.io/privacy. Дата редакции указана вверху страницы.",
     ],
   },
 ];
@@ -132,15 +132,15 @@ const termsEn: LegalBlock[] = [
   {
     title: "1. The service",
     paragraphs: [
-      "ESIM PRO is a digital SIM service. The website esimpro.com and the mobile app let you choose a mobile-data plan for a trip, pay by card or redeem a travel-agency voucher, and install an eSIM profile on a compatible phone.",
+      "ESIM PRO is a digital SIM service. The website esimpro.io and the mobile app let you choose a mobile-data plan for a trip, pay by card or redeem a travel-agency voucher, and install an eSIM profile on a compatible phone.",
       "A plan provides mobile data. Regular voice minutes and SMS are not included unless the checkout screen says so.",
     ],
   },
   {
     title: "2. Who provides it",
     paragraphs: [
-      "The service is provided by Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, under the ESIM PRO brand. These details are published in the footer of esimpro.com and sent on request to support@esimpro.com.",
-      "For orders, installation, and vouchers, email support@esimpro.com.",
+      "The service is provided by Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, under the ESIM PRO brand. These details are published in the footer of esimpro.io and sent on request to support@esimpro.io.",
+      "For orders, installation, and vouchers, email support@esimpro.io.",
     ],
   },
   {
@@ -174,8 +174,8 @@ const termsEn: LegalBlock[] = [
   {
     title: "7. Refunds",
     paragraphs: [
-      "An unused voucher, and a paid plan whose profile has not yet been installed, can be refunded. Email support@esimpro.com within 14 days of purchase.",
-      "Once the profile is installed successfully, the digital service has been provided and the fee is not refunded. The exception is an installation that failed because of us and a profile that was never used. The full procedure is published at https://esimpro.com/refund. How long the refund takes to appear on the card depends on the bank.",
+      "An unused voucher, and a paid plan whose profile has not yet been installed, can be refunded. Email support@esimpro.io within 14 days of purchase.",
+      "Once the profile is installed successfully, the digital service has been provided and the fee is not refunded. The exception is an installation that failed because of us and a profile that was never used. The full procedure is published at https://esimpro.io/refund. How long the refund takes to appear on the card depends on the bank.",
     ],
   },
   {
@@ -188,8 +188,8 @@ const termsEn: LegalBlock[] = [
   {
     title: "9. Changes and contact",
     paragraphs: [
-      "A new version is published at https://esimpro.com/terms and applies to purchases made after publication. An already paid plan stays on the terms in force at purchase, unless the law requires a change.",
-      "Support: support@esimpro.com. Website: https://esimpro.com.",
+      "A new version is published at https://esimpro.io/terms and applies to purchases made after publication. An already paid plan stays on the terms in force at purchase, unless the law requires a change.",
+      "Support: support@esimpro.io. Website: https://esimpro.io.",
     ],
   },
 ];
@@ -198,7 +198,7 @@ const privacyEn: LegalBlock[] = [
   {
     title: "1. Who is responsible",
     paragraphs: [
-      "The controller for the ESIM PRO service is Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, website esimpro.com. For privacy questions, email support@esimpro.com. These details are published in the site footer.",
+      "The controller for the ESIM PRO service is Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, website esimpro.io. For privacy questions, email support@esimpro.io. These details are published in the site footer.",
     ],
   },
   {
@@ -238,7 +238,7 @@ const privacyEn: LegalBlock[] = [
   {
     title: "7. Your rights",
     paragraphs: [
-      "You may request a copy, a correction, deletion, or restriction, and you may object to processing based on our legitimate interest. Email support@esimpro.com. We may ask you to confirm that the mailbox is yours.",
+      "You may request a copy, a correction, deletion, or restriction, and you may object to processing based on our legitimate interest. Email support@esimpro.io. We may ask you to confirm that the mailbox is yours.",
       "If the law of your country lets you contact a supervisory authority, that route stays open.",
     ],
   },
@@ -246,7 +246,7 @@ const privacyEn: LegalBlock[] = [
     title: "8. Children and updates",
     paragraphs: [
       "The service is not directed at children under 18, and we do not knowingly collect their data.",
-      "A new version of this policy is published at https://esimpro.com/privacy. The revision date is at the top of the page.",
+      "A new version of this policy is published at https://esimpro.io/privacy. The revision date is at the top of the page.",
     ],
   },
 ];
@@ -255,15 +255,15 @@ const termsAz: LegalBlock[] = [
   {
     title: "1. Xidmət",
     paragraphs: [
-      "ESIM PRO rəqəmsal SIM xidmətidir. esimpro.com saytı və mobil tətbiq səyahət üçün mobil internet paketi seçməyə, onu kartla ödəməyə və ya turagentlik vauçerini aktiv etməyə, sonra eSIM profilini uyğun telefona quraşdırmağa imkan verir.",
+      "ESIM PRO rəqəmsal SIM xidmətidir. esimpro.io saytı və mobil tətbiq səyahət üçün mobil internet paketi seçməyə, onu kartla ödəməyə və ya turagentlik vauçerini aktiv etməyə, sonra eSIM profilini uyğun telefona quraşdırmağa imkan verir.",
       "Paket mobil internet verir. Adi səs dəqiqələri və SMS, ödəniş ekranında birbaşa yazılmayıbsa, pakete daxil deyil.",
     ],
   },
   {
     title: "2. Xidməti kim göstərir",
     paragraphs: [
-      "Xidməti Concierge Pro MMC, Bakı, Azərbaycan, VÖEN 1703105141, ESIM PRO brendi altında göstərir. Bu rekvizitlər esimpro.com saytının altbilgisində dərc olunur və sorğu ilə support@esimpro.com ünvanına göndərilir.",
-      "Sifariş, quraşdırma və vauçerlər barədə support@esimpro.com ünvanına yazın.",
+      "Xidməti Concierge Pro MMC, Bakı, Azərbaycan, VÖEN 1703105141, ESIM PRO brendi altında göstərir. Bu rekvizitlər esimpro.io saytının altbilgisində dərc olunur və sorğu ilə support@esimpro.io ünvanına göndərilir.",
+      "Sifariş, quraşdırma və vauçerlər barədə support@esimpro.io ünvanına yazın.",
     ],
   },
   {
@@ -297,8 +297,8 @@ const termsAz: LegalBlock[] = [
   {
     title: "7. Geri qaytarma",
     paragraphs: [
-      "Aktiv edilməmiş vauçeri və profili hələ telefona quraşdırılmamış ödənilmiş paketi qaytarmaq olar. Alışdan sonra 14 gün ərzində support@esimpro.com ünvanına yazın.",
-      "Profil uğurla quraşdırıldıqdan sonra rəqəmsal xidmət göstərilmiş sayılır və haqq qaytarılmır. İstisna: quraşdırma bizim təqsirimizdən alınmayıb və profildən istifadə olunmayıb. Ətraflı qayda https://esimpro.com/refund ünvanında dərc olunub. Vəsaitin karta qayıtma müddətini bank müəyyən edir.",
+      "Aktiv edilməmiş vauçeri və profili hələ telefona quraşdırılmamış ödənilmiş paketi qaytarmaq olar. Alışdan sonra 14 gün ərzində support@esimpro.io ünvanına yazın.",
+      "Profil uğurla quraşdırıldıqdan sonra rəqəmsal xidmət göstərilmiş sayılır və haqq qaytarılmır. İstisna: quraşdırma bizim təqsirimizdən alınmayıb və profildən istifadə olunmayıb. Ətraflı qayda https://esimpro.io/refund ünvanında dərc olunub. Vəsaitin karta qayıtma müddətini bank müəyyən edir.",
     ],
   },
   {
@@ -311,8 +311,8 @@ const termsAz: LegalBlock[] = [
   {
     title: "9. Dəyişikliklər və əlaqə",
     paragraphs: [
-      "Yeni redaksiya https://esimpro.com/terms ünvanında dərc olunur və dərcdən sonrakı alışlara şamil edilir. Artıq ödənilmiş paketə, qanun dəyişiklik tələb etmirsə, alış anındakı şərtlər şamil olunur.",
-      "Dəstək: support@esimpro.com. Sayt: https://esimpro.com.",
+      "Yeni redaksiya https://esimpro.io/terms ünvanında dərc olunur və dərcdən sonrakı alışlara şamil edilir. Artıq ödənilmiş paketə, qanun dəyişiklik tələb etmirsə, alış anındakı şərtlər şamil olunur.",
+      "Dəstək: support@esimpro.io. Sayt: https://esimpro.io.",
     ],
   },
 ];
@@ -321,7 +321,7 @@ const privacyAz: LegalBlock[] = [
   {
     title: "1. Məlumatlara kim cavabdehdir",
     paragraphs: [
-      "ESIM PRO xidmətinin fərdi məlumat operatoru Concierge Pro MMC-dir, Bakı, Azərbaycan, VÖEN 1703105141, sayt esimpro.com. Məlumat məsələləri üçün support@esimpro.com ünvanına yazın. Rekvizitlər saytın altbilgisində dərc olunur.",
+      "ESIM PRO xidmətinin fərdi məlumat operatoru Concierge Pro MMC-dir, Bakı, Azərbaycan, VÖEN 1703105141, sayt esimpro.io. Məlumat məsələləri üçün support@esimpro.io ünvanına yazın. Rekvizitlər saytın altbilgisində dərc olunur.",
     ],
   },
   {
@@ -361,7 +361,7 @@ const privacyAz: LegalBlock[] = [
   {
     title: "7. Hüquqlarınız",
     paragraphs: [
-      "Məlumatların surətini, düzəlişi, silinməsini və ya məhdudlaşdırılmasını istəyə, qanuni maraq üzərində qurulan emala etiraz edə bilərsiniz. Sorğunu support@esimpro.com ünvanına göndərin. Poçtun sizə aid olduğunu təsdiq etməyinizi xahiş edə bilərik.",
+      "Məlumatların surətini, düzəlişi, silinməsini və ya məhdudlaşdırılmasını istəyə, qanuni maraq üzərində qurulan emala etiraz edə bilərsiniz. Sorğunu support@esimpro.io ünvanına göndərin. Poçtun sizə aid olduğunu təsdiq etməyinizi xahiş edə bilərik.",
       "Ölkənizin qanunu nəzarət orqanına müraciət hüququ verirsə, bu yol açıq qalır.",
     ],
   },
@@ -369,7 +369,7 @@ const privacyAz: LegalBlock[] = [
     title: "8. Uşaqlar və yeniləmələr",
     paragraphs: [
       "Xidmət 18 yaşından kiçik uşaqlar üçün nəzərdə tutulmayıb və onların məlumatını bilərəkdən toplamırıq.",
-      "Siyasətin yeni redaksiyası https://esimpro.com/privacy ünvanında dərc olunur. Redaksiya tarixi səhifənin yuxarısındadır.",
+      "Siyasətin yeni redaksiyası https://esimpro.io/privacy ünvanında dərc olunur. Redaksiya tarixi səhifənin yuxarısındadır.",
     ],
   },
 ];
@@ -379,7 +379,7 @@ const refundRu: LegalBlock[] = [
     title: "1. Что можно вернуть",
     paragraphs: [
       "Цифровой пакет eSIM — это профиль мобильного интернета. Деньги возвращаются, если профиль ещё не активирован и не был использован: трафик не расходовался и профиль не установлен на телефон.",
-      "Срок обращения — 14 календарных дней с даты оплаты. Письмо на support@esimpro.com должно содержать номер заказа, email или идентификатор аккаунта и причину.",
+      "Срок обращения — 14 календарных дней с даты оплаты. Письмо на support@esimpro.io должно содержать номер заказа, email или идентификатор аккаунта и причину.",
     ],
   },
   {
@@ -393,14 +393,14 @@ const refundRu: LegalBlock[] = [
     title: "3. Как рассматривается обращение",
     paragraphs: [
       "Concierge Pro MMC, Баку, Азербайджан, VÖEN 1703105141, рассматривает обращение в течение 10 рабочих дней. Мы проверяем статус профиля у поставщика связи: не установлен, не активирован и без расхода трафика.",
-      "Одобренный возврат отправляется на ту же банковскую карту, которой оплачен заказ. Срок зачисления определяет банк-эмитент, обычно до 10 рабочих дней после нашего подтверждения. Напишите на support@esimpro.com, если срок прошёл, а суммы на карте нет.",
+      "Одобренный возврат отправляется на ту же банковскую карту, которой оплачен заказ. Срок зачисления определяет банк-эмитент, обычно до 10 рабочих дней после нашего подтверждения. Напишите на support@esimpro.io, если срок прошёл, а суммы на карте нет.",
     ],
   },
   {
     title: "4. Отмена до установки",
     paragraphs: [
       "До установки профиля заказ можно отменить тем же письмом. Неактивированный ваучер турагентства возвращается в пределах тех же 14 дней, если код ещё не был погашен.",
-      "Эта политика опубликована на https://esimpro.com/refund и действует вместе с условиями использования.",
+      "Эта политика опубликована на https://esimpro.io/refund и действует вместе с условиями использования.",
     ],
   },
 ];
@@ -410,7 +410,7 @@ const refundEn: LegalBlock[] = [
     title: "1. What can be refunded",
     paragraphs: [
       "An eSIM data plan is a digital profile. The fee is refunded when the profile has not been activated and has not been used: no data was consumed and the profile was not installed on a phone.",
-      "The request window is 14 calendar days from the payment date. Email support@esimpro.com with the order number, the account email or ID, and the reason.",
+      "The request window is 14 calendar days from the payment date. Email support@esimpro.io with the order number, the account email or ID, and the reason.",
     ],
   },
   {
@@ -424,14 +424,14 @@ const refundEn: LegalBlock[] = [
     title: "3. How a request is reviewed",
     paragraphs: [
       "Concierge Pro MMC, Baku, Azerbaijan, VÖEN 1703105141, reviews the request within 10 business days. We check the profile with the connectivity partner: not installed, not activated, and with no data used.",
-      "An approved refund is sent to the same bank card that paid for the order. The card issuer sets the posting time, usually up to 10 business days after our confirmation. Email support@esimpro.com if that time has passed and the amount is not on the card.",
+      "An approved refund is sent to the same bank card that paid for the order. The card issuer sets the posting time, usually up to 10 business days after our confirmation. Email support@esimpro.io if that time has passed and the amount is not on the card.",
     ],
   },
   {
     title: "4. Cancellation before installation",
     paragraphs: [
       "Before the profile is installed, the order can be cancelled by the same email. An unused travel-agency voucher is refunded within the same 14 days if the code has not been redeemed.",
-      "This policy is published at https://esimpro.com/refund and applies together with the Terms of Use.",
+      "This policy is published at https://esimpro.io/refund and applies together with the Terms of Use.",
     ],
   },
 ];
@@ -441,7 +441,7 @@ const refundAz: LegalBlock[] = [
     title: "1. Nəyi qaytarmaq olar",
     paragraphs: [
       "eSIM paketi rəqəmsal profildir. Vəsait profil hələ aktiv edilməyibsə və istifadə olunmayıbsa qaytarılır: trafik sərf edilməyib və profil telefona quraşdırılmayıb.",
-      "Müraciət müddəti ödəniş tarixindən 14 təqvim günüdür. support@esimpro.com ünvanına sifariş nömrəsi, hesabın emaili və ya ID-si və səbəb yazın.",
+      "Müraciət müddəti ödəniş tarixindən 14 təqvim günüdür. support@esimpro.io ünvanına sifariş nömrəsi, hesabın emaili və ya ID-si və səbəb yazın.",
     ],
   },
   {
@@ -455,14 +455,14 @@ const refundAz: LegalBlock[] = [
     title: "3. Müraciət necə baxılır",
     paragraphs: [
       "Concierge Pro MMC, Bakı, Azərbaycan, VÖEN 1703105141, müraciətə 10 iş günü ərzində baxır. Profilin statusunu əlaqə tərəfdaşında yoxlayırıq: quraşdırılmayıb, aktiv edilməyib və trafik sərf olunmayıb.",
-      "Təsdiqlənmiş geri qaytarma sifarişi ödəmiş həmin bank kartına göndərilir. Karta düşmə müddətini emitent bank müəyyən edir, adətən təsdiqimizdən sonra 10 iş gününədək. Müddət keçibsə və məbləğ kartda yoxdursa, support@esimpro.com ünvanına yazın.",
+      "Təsdiqlənmiş geri qaytarma sifarişi ödəmiş həmin bank kartına göndərilir. Karta düşmə müddətini emitent bank müəyyən edir, adətən təsdiqimizdən sonra 10 iş gününədək. Müddət keçibsə və məbləğ kartda yoxdursa, support@esimpro.io ünvanına yazın.",
     ],
   },
   {
     title: "4. Quraşdırmadan əvvəl ləğv",
     paragraphs: [
       "Profil quraşdırılmamışdan əvvəl sifarişi eyni məktubla ləğv etmək olar. İstifadə olunmamış turagentlik vauçeri, kod hələ bağlanmayıbsa, eyni 14 gün ərzində qaytarılır.",
-      "Bu siyasət https://esimpro.com/refund ünvanında dərc olunur və istifadə şərtləri ilə birlikdə qüvvədədir.",
+      "Bu siyasət https://esimpro.io/refund ünvanında dərc olunur və istifadə şərtləri ilə birlikdə qüvvədədir.",
     ],
   },
 ];
