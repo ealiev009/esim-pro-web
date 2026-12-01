@@ -32,6 +32,7 @@ type AdminUser = {
 };
 
 type AdminStats = {
+  markupPercent?: number;
   totalRevenueUsd: number;
   totalCostUsd: number;
   netProfitUsd: number;
@@ -342,7 +343,7 @@ export default function AdminPage() {
       {error ? <p className="mt-4 text-sm text-[#F87171]">{error}</p> : null}
 
       <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
-        <Kpi title="Чистая прибыль" value={money(stats.netProfitUsd)} hint={`Маржа ${margin.toFixed(1)}%`} />
+        <Kpi title="Чистая прибыль" value={money(stats.netProfitUsd)} hint={`Маржа ${margin.toFixed(1)}%${stats.markupPercent != null ? ` · наценка +${stats.markupPercent}%` : ""}`} />
         <Kpi title="Выручка / себестоимость" value={money(stats.totalRevenueUsd)} hint={`Закупка ${money(stats.totalCostUsd)}`} />
         <Kpi title="Баланс eSIM Access" value={money(stats.esimAccessMasterBalance)} hint="Живой баланс аккаунта" />
         <Kpi title="Загружено / на кошельках" value={money(stats.totalUserTopupsUsd)} hint={`Остаток ${money(stats.totalUserWalletBalancesUsd)}`} />
