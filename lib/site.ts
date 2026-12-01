@@ -1,0 +1,25 @@
+export const site = {
+  name: "ESIM PRO",
+  brand: "ESIM PRO",
+  domain: "esimpro.com",
+  url: "https://esimpro.com",
+  supportEmail: "support@esimpro.com",
+  companyName: "Travel PRO LLC",
+  companyPlace: "Baku, Azerbaijan",
+  companyVoen: process.env.NEXT_PUBLIC_COMPANY_VOEN ?? "",
+  supportPhone: process.env.NEXT_PUBLIC_SUPPORT_PHONE ?? "",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "",
+  apkUrl: process.env.NEXT_PUBLIC_APK_URL ?? "",
+};
+
+export function whatsappHref(message: string) {
+  const digits = site.whatsappNumber.replace(/\D/g, "");
+  if (!digits) {
+    return `mailto:${site.supportEmail}?subject=${encodeURIComponent("ESIM PRO")}&body=${encodeURIComponent(message)}`;
+  }
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+export function hasWhatsappNumber() {
+  return site.whatsappNumber.replace(/\D/g, "").length > 0;
+}
