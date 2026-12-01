@@ -467,8 +467,318 @@ const refundAz: LegalBlock[] = [
   },
 ];
 
+const termsKz: LegalBlock[] = [
+  {
+    title: "1. Қызмет",
+    paragraphs: [
+      "ESIM PRO — цифрлық SIM-карта қызметі. esimpro.pro сайты мен мобильді қолданба сапарға мобильді интернет пакетін таңдауға, оны картамен төлеуге немесе турагенттік ваучерін іске қосуға және eSIM профилін үйлесімді телефонға орнатуға мүмкіндік береді.",
+      "Пакет мобильді интернет береді. Қарапайым дауыстық минуттар мен SMS, төлем экранында тікелей көрсетілмесе, пакетке кірмейді.",
+    ],
+  },
+  {
+    title: "2. Қызметті кім көрсетеді",
+    paragraphs: [
+      "Қызметті Concierge Pro MMC, Баку, Әзірбайжан, VÖEN 1703105141, ESIM PRO брендімен көрсетеді. Бұл деректемелер esimpro.pro сайтының төменгі бөлігінде жарияланған және сұрау бойынша support@esimpro.pro мекенжайына жіберіледі.",
+      "Тапсырыс, орнату және ваучерлер бойынша support@esimpro.pro мекенжайына жазыңыз.",
+    ],
+  },
+  {
+    title: "3. Қызмет кімге қолжетімді",
+    paragraphs: [
+      "Қызметті 18 жастан бастап немесе заңды өкілдің келісімімен пайдалануға болады. Телефон eSIM-ді қолдауы және бөгде профильдерге бұғатталмауы тиіс.",
+      "Желінің қолжетімділігі елге, жергілікті серіктеске және телефон моделіне байланысты. Төлем алдында қолданба таңдалған пакеттің қамтуын көрсетеді.",
+    ],
+  },
+  {
+    title: "4. Пакеттер, төлем және ваучерлер",
+    paragraphs: [
+      "Сайтта АҚШ долларымен бастапқы пакеттер көрсетілген: ел, гигабайтпен деректер көлемі және мерзім. Қорытынды баға мен қамту ақша алынбай тұрып расталады. Төлем Visa және Mastercard банк карталарымен, соның ішінде Apple Pay және Google Pay арқылы қабылданады. Төлемді эквайер-банк жүргізеді. Біз картаның толық нөмірін және CVC-ті сақтамаймыз.",
+      "Турагенттік ваучері — нақты пакетке арналған код. Ваучерде басқаша айтылмаса, код бір реттік. Кодты ақшаға айырбастауға болмайды. Үйлесімсіз немесе бұғатталған телефон төлем фактісінен үйлесімді бола алмайды.",
+    ],
+  },
+  {
+    title: "5. Орнату",
+    paragraphs: [
+      "Төлемнен немесе ваучерді іске қосқаннан кейін профиль қолданбадан орнатылады. Кейбір телефондар ұялы желіні қосуды растауды сұрайды. Орнату үшін интернет, әдетте Wi‑Fi керек.",
+      "Пакет сипаттамасында басқаша көрсетілмесе, бір профиль бір құрылғыға арналған. Профильді телефоннан жою пайдаланылмаған трафикті қайтармайды және оны басқа аппаратқа көшірмейді.",
+    ],
+  },
+  {
+    title: "6. Желі және рұқсат етілген пайдалану",
+    paragraphs: [
+      "Жылдамдық пен қамту жергілікті операторға, жергілікті жерге, желі жүктемесіне және телефон баптауларына байланысты. Нақты жылдамдыққа кепілдік берілмейді.",
+      "Трафикті қайта сатуға, пакетті ережелерді айналып өтіп тұрақты үй арнасы ретінде пайдалануға, бөтен ваучерлерді іріктеуге және болу елінің заңын бұзуға болмайды. Пайдалану желіге немесе басқа клиенттерге қауіп төндірсе, профильді тоқтата аламыз.",
+    ],
+  },
+  {
+    title: "7. Қайтару",
+    paragraphs: [
+      "Іске қосылмаған ваучерді және профилі телефонға әлі орнатылмаған төленген пакетті қайтаруға болады. Сатып алғаннан кейін 14 күн ішінде support@esimpro.pro мекенжайына жазыңыз.",
+      "Профиль сәтті орнатылғаннан кейін цифрлық қызмет көрсетілді деп есептеледі және төлем қайтарылмайды. Ерекшелік — орнату біздің кінәмізден сәтсіз болып, профиль пайдаланылмаған жағдай. Толық тәртіп https://esimpro.pro/refund бетінде жарияланған. Қайтарымның картаға түсу мерзімі банкке байланысты.",
+    ],
+  },
+  {
+    title: "8. Жауапкершілік",
+    paragraphs: [
+      "Қызмет сапарларға арналған және шұғыл байланысты алмастырмайды. Қолданылатын құқық рұқсат ететін шекте біз жергілікті операторлар желісінің іркілісіне, өндірушінің құрылғыны бұғаттауына және интернеттің болмауынан болған залалға жауап бермейміз.",
+      "Бұл шарттар еліңіздің заңы бойынша бас тартуға болмайтын құқықтарды шектемейді.",
+    ],
+  },
+  {
+    title: "9. Өзгерістер және байланыс",
+    paragraphs: [
+      "Жаңа редакция https://esimpro.pro/terms бетінде жарияланады және жарияланғаннан кейінгі сатып алуларға қолданылады. Заң өзгерісті талап етпесе, төленіп қойған пакетке сатып алу кезіндегі шарттар қолданылады.",
+      "Қолдау: support@esimpro.pro. Сайт: https://esimpro.pro.",
+    ],
+  },
+];
+
+const privacyKz: LegalBlock[] = [
+  {
+    title: "1. Деректерге кім жауапты",
+    paragraphs: [
+      "ESIM PRO қызметінің дербес деректер операторы — Concierge Pro MMC, Баку, Әзірбайжан, VÖEN 1703105141, сайт esimpro.pro. Деректер бойынша support@esimpro.pro мекенжайына жазыңыз. Деректемелер сайттың төменгі бөлігінде жарияланған.",
+    ],
+  },
+  {
+    title: "2. Қандай деректерді өңдейміз",
+    paragraphs: [
+      "Аккаунт деректері: аты-жөніңіз, егер көрсетсеңіз, электрондық пошта және интерфейс тілі. Тапсырыс деректері: ел, пакет, сома, төлем мәртебесі, ваучер коды және тапсырыс нөмірі.",
+      "Орнатуға қажет құрылғы деректері: модель, eSIM қолдауы туралы мәлімет және телефон жүйесі хабарлайтын профиль идентификаторлары. EID-ді тек үйлесімділікті өзіңіз тексеріп, қолдауға жіберсеңіз көреміз. Контактілер тізімін, фотоларды және хат алмасуды оқымаймыз.",
+      "Сайттың техникалық деректері: IP-мекенжай, браузер түрі, тіл және ашқан беттеріңіз. Олар сайттың ашылуы және ақауларды талдау үшін керек.",
+    ],
+  },
+  {
+    title: "3. Мұны не үшін істейміз",
+    paragraphs: [
+      "Шартты жасау және орындау үшін: пакетті сату, ваучерді қабылдау, eSIM профилін беру және қолдауға жауап беру. Кодтармен алаяқтықтан қорғау үшін. Заң төлем есебін талап етсе, сол міндетті орындау үшін.",
+      "Тапсырыс мәртебесі туралы хаттар қызметтің өзіне жатады. Жеке келісімсіз жарнама жібермейміз.",
+    ],
+  },
+  {
+    title: "4. Төлемдер",
+    paragraphs: [
+      "Картаны төлем провайдері қабылдайды. Біздің серверлерде сома, валюта, төлем мәртебесі және провайдер қайтарса, карта маскасы қалады. Картаның толық нөмірін және CVC-ті сақтамаймыз.",
+    ],
+  },
+  {
+    title: "5. Деректерді кімге береміз",
+    paragraphs: [
+      "Төлем провайдеріне — есептен шығару үшін. Пакет еліндегі байланыс серіктесіне — eSIM-сіз жұмыс істемейтін көлем мен профильдің техникалық деректері. Хостинг пен пошта қызметіне — сайт, қолданба және қолдау жұмыс істеуі үшін.",
+      "Деректерді сатпаймыз. Мемлекеттік органдарға тек заң талап етсе береміз.",
+    ],
+  },
+  {
+    title: "6. Сақтау мерзімі",
+    paragraphs: [
+      "Тапсырыс пен оған қатысты хат алмасуды қызмет, қайтару және бухгалтерлік міндеттер аяқталғанша сақтаймыз, содан кейін жоямыз немесе иесіздендіреміз. Сайт журналдарын қысқарақ, әдетте 12 айдан аспайтын мерзімге сақтаймыз, егер инцидентті талдау ұзағырақ мерзімді қажет етпесе.",
+    ],
+  },
+  {
+    title: "7. Сіздің құқықтарыңыз",
+    paragraphs: [
+      "Деректердің көшірмесін, түзетуді, жоюды немесе өңдеуді шектеуді сұрауға, сондай-ақ заңды мүддемізге негізделген өңдеуге қарсылық білдіруге болады. Сұрауды support@esimpro.pro мекенжайына жіберіңіз. Жәшіктің сіздікі екенін растауыңызды сұрауымыз мүмкін.",
+      "Еліңіздің заңы қадағалау органына жүгіну құқығын берсе, бұл жол ашық қалады.",
+    ],
+  },
+  {
+    title: "8. Балалар және жаңартулар",
+    paragraphs: [
+      "Қызмет 18 жасқа толмаған балаларға арналмаған және олардың деректерін әдейі жинамаймыз.",
+      "Саясаттың жаңа редакциясы https://esimpro.pro/privacy бетінде жарияланады. Редакция күні беттің жоғарғы жағында көрсетілген.",
+    ],
+  },
+];
+
+const refundKz: LegalBlock[] = [
+  {
+    title: "1. Нені қайтаруға болады",
+    paragraphs: [
+      "eSIM цифрлық пакеті — мобильді интернет профилі. Профиль әлі іске қосылмаған және пайдаланылмаған болса, ақша қайтарылады: трафик жұмсалмаған және профиль телефонға орнатылмаған.",
+      "Өтініш мерзімі — төлем күнінен бастап 14 күнтізбелік күн. support@esimpro.pro мекенжайына жазылған хатта тапсырыс нөмірі, аккаунт email-і немесе идентификаторы және себебі болуы тиіс.",
+    ],
+  },
+  {
+    title: "2. Қайтару қашан жасалмайды",
+    paragraphs: [
+      "Профиль құрылғыға сәтті орнатылғаннан кейін қызмет көрсетілді деп есептеледі. Пакет желіге қосылып үлгерсе, трафиктің бір бөлігі жұмсалса, мерзім өтіп кетсе немесе профиль орнатылғаннан кейін жойылса, қаражат қайтарылмайды.",
+      "Төлем үйлесімсіз немесе бұғатталған телефонды eSIM-ге үйлесімді етпейді. Төлемге дейін көрсетілген үйлесімсіздік орнатқаннан кейін қайтаруға негіз бола алмайды.",
+    ],
+  },
+  {
+    title: "3. Өтініш қалай қаралады",
+    paragraphs: [
+      "Concierge Pro MMC, Баку, Әзірбайжан, VÖEN 1703105141, өтінішті 10 жұмыс күні ішінде қарайды. Профиль мәртебесін байланыс жеткізушісінен тексереміз: орнатылмаған, іске қосылмаған және трафик жұмсалмаған.",
+      "Мақұлданған қайтарым тапсырысты төлеген сол банк картасына жіберіледі. Картаға түсу мерзімін эмитент-банк белгілейді, әдетте біздің растауымыздан кейін 10 жұмыс күніне дейін. Мерзім өтіп, сома картада болмаса, support@esimpro.pro мекенжайына жазыңыз.",
+    ],
+  },
+  {
+    title: "4. Орнатқанға дейін болдырмау",
+    paragraphs: [
+      "Профиль орнатылмай тұрып тапсырысты сол хатпен болдырмауға болады. Іске қосылмаған турагенттік ваучері, код әлі өтелмесе, сол 14 күн ішінде қайтарылады.",
+      "Бұл саясат https://esimpro.pro/refund бетінде жарияланған және пайдалану шарттарымен бірге қолданылады.",
+    ],
+  },
+];
+
+const termsUz: LegalBlock[] = [
+  {
+    title: "1. Xizmat",
+    paragraphs: [
+      "ESIM PRO — raqamli SIM-karta xizmati. esimpro.pro sayti va mobil ilova sayohat uchun mobil internet paketini tanlash, uni karta bilan to‘lash yoki turagentlik vaucherini faollashtirish va eSIM profilini mos telefonga o‘rnatish imkonini beradi.",
+      "Paket mobil internet beradi. Oddiy ovozli daqiqalar va SMS, to‘lov ekranida to‘g‘ridan-to‘g‘ri yozilmagan bo‘lsa, paketga kirmaydi.",
+    ],
+  },
+  {
+    title: "2. Xizmatni kim ko‘rsatadi",
+    paragraphs: [
+      "Xizmatni Concierge Pro MMC, Boku, Ozarbayjon, VÖEN 1703105141, ESIM PRO brendi ostida ko‘rsatadi. Bu rekvizitlar esimpro.pro saytining pastki qismida e’lon qilingan va so‘rov bo‘yicha support@esimpro.pro manziliga yuboriladi.",
+      "Buyurtma, o‘rnatish va vaucherlar bo‘yicha support@esimpro.pro manziliga yozing.",
+    ],
+  },
+  {
+    title: "3. Xizmat kim uchun ochiq",
+    paragraphs: [
+      "Xizmatdan 18 yoshdan yoki qonuniy vakil roziligi bilan foydalanish mumkin. Telefon eSIM-ni qo‘llab-quvvatlashi va begona profillarga qulflanmagan bo‘lishi kerak.",
+      "Tarmoq mavjudligi mamlakat, mahalliy hamkor va telefon modeliga bog‘liq. To‘lovdan oldin ilova tanlangan paket qamrovini ko‘rsatadi.",
+    ],
+  },
+  {
+    title: "4. Paketlar, to‘lov va vaucherlar",
+    paragraphs: [
+      "Saytda AQSH dollaridagi boshlang‘ich paketlar ko‘rsatilgan: mamlakat, gigabaytdagi ma’lumot hajmi va muddat. Yakuniy narx va qamrov mablag‘ yechilishidan oldin tasdiqlanadi. To‘lov Visa va Mastercard bank kartalari bilan, jumladan Apple Pay va Google Pay orqali qabul qilinadi. To‘lovni ekvayer-bank o‘tkazadi. Biz karta to‘liq raqami va CVC-ni saqlamaymiz.",
+      "Turagentlik vaucheri — aniq paket uchun kod. Vaucherda boshqacha aytilmagan bo‘lsa, kod bir martalik. Kodni pulga almashtirib bo‘lmaydi. Mos kelmaydigan yoki qulflangan telefon to‘lov fakti tufayli mos bo‘lib qolmaydi.",
+    ],
+  },
+  {
+    title: "5. O‘rnatish",
+    paragraphs: [
+      "To‘lov yoki vaucher faollashtirilgandan keyin profil ilovadan o‘rnatiladi. Ayrim telefonlar uyali liniyani qo‘shishni tasdiqlashni so‘raydi. O‘rnatish uchun internet, odatda Wi‑Fi kerak.",
+      "Paket tavsifida boshqacha ko‘rsatilmagan bo‘lsa, bitta profil bitta qurilma uchun. Profilni telefondan o‘chirish foydalanilmagan trafikni qaytarmaydi va uni boshqa apparatga ko‘chirmaydi.",
+    ],
+  },
+  {
+    title: "6. Tarmoq va ruxsat etilgan foydalanish",
+    paragraphs: [
+      "Tezlik va qamrov mahalliy operator, joy, tarmoq yuklamasi va telefon sozlamalariga bog‘liq. Aniq tezlikka kafolat berilmaydi.",
+      "Trafikni qayta sotish, paketni qoidalarni chetlab o‘tib doimiy uy kanali sifatida ishlatish, begona vaucherlarni taxmin qilish va bo‘lib turgan mamlakat qonunini buzish mumkin emas. Foydalanish tarmoq yoki boshqa mijozlar uchun xavf tug‘dirsa, profilni to‘xtatishimiz mumkin.",
+    ],
+  },
+  {
+    title: "7. Qaytarish",
+    paragraphs: [
+      "Faollashtirilmagan vaucher va profili hali telefonga o‘rnatilmagan to‘langan paketni qaytarish mumkin. Xariddan keyin 14 kun ichida support@esimpro.pro manziliga yozing.",
+      "Profil muvaffaqiyatli o‘rnatilgandan so‘ng raqamli xizmat ko‘rsatilgan hisoblanadi va to‘lov qaytarilmaydi. Istisno — o‘rnatish bizning aybimiz bilan amalga oshmagan va profil umuman ishlatilmagan. To‘liq tartib https://esimpro.pro/refund sahifasida e’lon qilingan. Qaytarmaning kartaga tushish muddati bankka bog‘liq.",
+    ],
+  },
+  {
+    title: "8. Javobgarlik",
+    paragraphs: [
+      "Xizmat sayohatlar uchun mo‘ljallangan va favqulodda aloqani almashtirmaydi. Qo‘llaniladigan huquq ruxsat bergan doirada mahalliy operatorlar tarmog‘ining uzilishi, ishlab chiqaruvchining qurilmani qulflashi va internet yo‘qligidan kelib chiqqan zarar uchun javob bermaymiz.",
+      "Bu shartlar mamlakatingiz qonuni bo‘yicha voz kechib bo‘lmaydigan huquqlarni cheklamaydi.",
+    ],
+  },
+  {
+    title: "9. O‘zgarishlar va aloqa",
+    paragraphs: [
+      "Yangi tahrir https://esimpro.pro/terms sahifasida e’lon qilinadi va e’londan keyingi xaridlarga tatbiq etiladi. Qonun o‘zgarishni talab qilmasa, allaqachon to‘langan paketga xarid paytidagi shartlar tatbiq etiladi.",
+      "Qo‘llab-quvvatlash: support@esimpro.pro. Sayt: https://esimpro.pro.",
+    ],
+  },
+];
+
+const privacyUz: LegalBlock[] = [
+  {
+    title: "1. Ma’lumotlar uchun kim javobgar",
+    paragraphs: [
+      "ESIM PRO xizmatining shaxsiy ma’lumotlar operatori — Concierge Pro MMC, Boku, Ozarbayjon, VÖEN 1703105141, sayt esimpro.pro. Ma’lumotlar bo‘yicha support@esimpro.pro manziliga yozing. Rekvizitlar saytning pastki qismida e’lon qilingan.",
+    ],
+  },
+  {
+    title: "2. Qanday ma’lumotlarni qayta ishlaymiz",
+    paragraphs: [
+      "Hisob ma’lumotlari: ismingiz, agar ko‘rsatgan bo‘lsangiz, elektron pochta va interfeys tili. Buyurtma ma’lumotlari: mamlakat, paket, summa, to‘lov holati, vaucher kodi va buyurtma raqami.",
+      "O‘rnatish uchun kerak qurilma ma’lumotlari: model, eSIM qo‘llab-quvvatlashi haqidagi ma’lumot va telefon tizimi xabar qiladigan profil identifikatorlari. EID-ni faqat moslikni o‘zingiz tekshirib, qo‘llab-quvvatlashga yuborganingizda ko‘ramiz. Kontaktlar ro‘yxati, suratlar va yozishmalarni o‘qimaymiz.",
+      "Saytning texnik ma’lumotlari: IP-manzil, brauzer turi, til va ochgan sahifalaringiz. Ular sayt ochilishi va nosozliklarni tahlil qilish uchun kerak.",
+    ],
+  },
+  {
+    title: "3. Buni nima uchun qilamiz",
+    paragraphs: [
+      "Shartnomani tuzish va bajarish uchun: paket sotish, vaucherni qabul qilish, eSIM profilini berish va qo‘llab-quvvatlashga javob yozish. Kodlar bilan firibgarlikdan himoya qilish uchun. Qonun to‘lov hisobini talab qilsa, shu majburiyatni bajarish uchun.",
+      "Buyurtma holati haqidagi xatlar xizmatning o‘ziga tegishli. Alohida roziliksiz reklama yubormaymiz.",
+    ],
+  },
+  {
+    title: "4. To‘lovlar",
+    paragraphs: [
+      "Kartani to‘lov provayderi qabul qiladi. Bizning serverlarimizda summa, valyuta, to‘lov holati va provayder qaytarsa, karta niqobi qoladi. Karta to‘liq raqami va CVC-ni saqlamaymiz.",
+    ],
+  },
+  {
+    title: "5. Ma’lumotlarni kimga beramiz",
+    paragraphs: [
+      "To‘lov provayderiga — yechib olish uchun. Paket mamlakatidagi aloqa hamkoriga — eSIM-siz ishlamaydigan hajm va profilning texnik ma’lumotlari. Xosting va pochta xizmatiga — sayt, ilova va qo‘llab-quvvatlash ishlashi uchun.",
+      "Ma’lumotlarni sotmaymiz. Davlat organlariga faqat qonun talab qilsa beramiz.",
+    ],
+  },
+  {
+    title: "6. Saqlash muddati",
+    paragraphs: [
+      "Buyurtma va unga oid yozishmani xizmat, qaytarish va buxgalteriya majburiyatlari tugaguncha saqlaymiz, so‘ng o‘chiramiz yoki shaxssizlantiramiz. Sayt jurnallarini qisqaroq, odatda 12 oydan oshmaydigan muddat saqlaymiz, agar hodisani tahlil qilish uzoqroq muddatni talab qilmasa.",
+    ],
+  },
+  {
+    title: "7. Sizning huquqlaringiz",
+    paragraphs: [
+      "Ma’lumotlar nusxasini, tuzatishni, o‘chirishni yoki qayta ishlashni cheklashni so‘rashingiz, shuningdek qonuniy manfaatimizga asoslangan qayta ishlashga e’tiroz bildirish mumkin. So‘rovni support@esimpro.pro manziliga yuboring. Qutining sizga tegishli ekanini tasdiqlashingizni so‘rashimiz mumkin.",
+      "Mamlakatingiz qonuni nazorat organiga murojaat huquqini bersa, bu yo‘l ochiq qoladi.",
+    ],
+  },
+  {
+    title: "8. Bolalar va yangilanishlar",
+    paragraphs: [
+      "Xizmat 18 yoshga to‘lmagan bolalar uchun mo‘ljallanmagan va ularning ma’lumotlarini ataylab yig‘maymiz.",
+      "Siyosatning yangi tahriri https://esimpro.pro/privacy sahifasida e’lon qilinadi. Tahrir sanasi sahifaning yuqori qismida ko‘rsatilgan.",
+    ],
+  },
+];
+
+const refundUz: LegalBlock[] = [
+  {
+    title: "1. Nimani qaytarish mumkin",
+    paragraphs: [
+      "eSIM raqamli paketi — mobil internet profili. Profil hali faollashtirilmagan va ishlatilmagan bo‘lsa, pul qaytariladi: trafik sarflanmagan va profil telefonga o‘rnatilmagan.",
+      "Murojaat muddati — to‘lov sanasidan 14 kalendar kun. support@esimpro.pro manziliga yozilgan xatda buyurtma raqami, hisob emaili yoki identifikatori va sabab bo‘lishi kerak.",
+    ],
+  },
+  {
+    title: "2. Qachon qaytarilmaydi",
+    paragraphs: [
+      "Profil qurilmaga muvaffaqiyatli o‘rnatilgandan so‘ng xizmat ko‘rsatilgan hisoblanadi. Paket allaqachon tarmoqqa ulangan bo‘lsa, trafikning bir qismi sarflangan bo‘lsa, muddat tugagan bo‘lsa yoki profil o‘rnatilgandan keyin o‘chirilgan bo‘lsa, mablag‘ qaytarilmaydi.",
+      "To‘lov mos kelmaydigan yoki qulflangan telefonni eSIM-ga mos qilmaydi. To‘lovdan oldin ko‘rsatilgan mos kelmaslik o‘rnatishdan keyin qaytarish uchun asos emas.",
+    ],
+  },
+  {
+    title: "3. Murojaat qanday ko‘rib chiqiladi",
+    paragraphs: [
+      "Concierge Pro MMC, Boku, Ozarbayjon, VÖEN 1703105141, murojaatni 10 ish kuni ichida ko‘rib chiqadi. Profil holatini aloqa yetkazib beruvchisida tekshiramiz: o‘rnatilmagan, faollashtirilmagan va trafik sarflanmagan.",
+      "Tasdiqlangan qaytarma buyurtmani to‘lagan o‘sha bank kartasiga yuboriladi. Kartaga tushish muddatini emitent-bank belgilaydi, odatda tasdig‘imizdan keyin 10 ish kunigacha. Muddat o‘tib, summa kartada bo‘lmasa, support@esimpro.pro manziliga yozing.",
+    ],
+  },
+  {
+    title: "4. O‘rnatishdan oldin bekor qilish",
+    paragraphs: [
+      "Profil o‘rnatilmasidan oldin buyurtmani o‘sha xat bilan bekor qilish mumkin. Faollashtirilmagan turagentlik vaucheri, kod hali ishlatilmagan bo‘lsa, o‘sha 14 kun ichida qaytariladi.",
+      "Bu siyosat https://esimpro.pro/refund sahifasida e’lon qilingan va foydalanish shartlari bilan birga amal qiladi.",
+    ],
+  },
+];
+
 export const legalDocuments: Record<Locale, { terms: LegalBlock[]; privacy: LegalBlock[]; refund: LegalBlock[] }> = {
   ru: { terms: termsRu, privacy: privacyRu, refund: refundRu },
   en: { terms: termsEn, privacy: privacyEn, refund: refundEn },
   az: { terms: termsAz, privacy: privacyAz, refund: refundAz },
+  kz: { terms: termsKz, privacy: privacyKz, refund: refundKz },
+  uz: { terms: termsUz, privacy: privacyUz, refund: refundUz },
 };

@@ -27,7 +27,7 @@ export function Partners() {
               href={href}
               target={external ? "_blank" : undefined}
               rel={external ? "noopener noreferrer" : undefined}
-              className="inline-flex h-12 items-center justify-center rounded-full bg-[#10B981] px-6 text-sm font-bold text-[#08130E] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+              className="inline-flex min-h-12 max-w-full items-center justify-center whitespace-normal rounded-full bg-[#10B981] px-6 py-3 text-center text-sm font-bold leading-5 text-[#08130E] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
             >
               {t.partners.whatsapp}
             </a>

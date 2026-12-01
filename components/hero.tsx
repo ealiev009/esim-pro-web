@@ -16,7 +16,7 @@ export function Hero() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 pb-20 pt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(280px,0.8fr)] lg:pb-24 lg:pt-20">
         <div>
           <p className="text-sm font-bold tracking-[0.14em] text-[#10B981]">{t.hero.eyebrow}</p>
-          <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-[1.08] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-4 max-w-xl text-balance text-4xl font-extrabold leading-[1.08] tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.4rem]">
             {t.hero.title}
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-[#94A3B8]">{t.hero.lead}</p>
@@ -25,7 +25,7 @@ export function Hero() {
             <button
               type="button"
               disabled
-              className="inline-flex h-12 items-center justify-center rounded-full border border-[#25303D] bg-[#171E26] px-5 text-sm font-semibold text-[#94A3B8]"
+              className="inline-flex min-h-12 max-w-full items-center justify-center whitespace-normal rounded-full border border-[#25303D] bg-[#171E26] px-5 py-3 text-center text-sm font-semibold leading-5 text-[#94A3B8]"
             >
               {t.hero.stores}
             </button>

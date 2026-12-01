@@ -2,7 +2,7 @@
 
 Маркетинговый сайт [esimpro.pro](https://esimpro.pro): одностраничный лендинг на Next.js (App Router) и Tailwind CSS, плюс страницы `/terms` и `/privacy` для карточек App Store и Google Play.
 
-Языки интерфейса: RU (по умолчанию), EN, AZ. Для прямой ссылки добавьте `?lang=en` или `?lang=az`, например `https://esimpro.pro/privacy?lang=en`.
+Языки интерфейса: RU (по умолчанию), EN, AZ, KZ (қазақша), UZ (o‘zbekcha, лотин). Для прямой ссылки добавьте `?lang=en`, `?lang=az`, `?lang=kz` или `?lang=uz`, например `https://esimpro.pro/privacy?lang=kz`.
 
 ## Локальный запуск
 

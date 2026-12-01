@@ -25,20 +25,23 @@ export function Header() {
       >
         {t.skip}
       </a>
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <div className="mx-auto max-w-6xl px-4 sm:px-5">
+        <div className="flex h-16 items-center justify-between gap-3">
         <Logo />
-        <nav className="hidden items-center gap-7 md:flex" aria-label={t.footer.product}>
+        <nav className="hidden min-w-0 items-center gap-4 xl:gap-6 lg:flex" aria-label={t.footer.product}>
           {links.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium text-[#94A3B8] transition hover:text-[#F8FAFC]">
+            <Link key={link.href} href={link.href} className="whitespace-nowrap text-sm font-medium text-[#94A3B8] transition hover:text-[#F8FAFC]">
               {t.nav[link.key]}
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
-          <LanguageSwitch locale={locale} label={t.langLabel} onChange={setLocale} />
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="hidden sm:block">
+            <LanguageSwitch locale={locale} label={t.langLabel} onChange={setLocale} />
+          </div>
           <button
             type="button"
-            className="grid h-10 w-10 place-items-center rounded-full border border-[#25303D] text-[#F8FAFC] md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full border border-[#25303D] text-[#F8FAFC] lg:hidden"
             aria-expanded={open}
             aria-label={open ? t.closeMenu : t.openMenu}
             onClick={() => setOpen((value) => !value)}
@@ -53,9 +56,13 @@ export function Header() {
             </svg>
           </button>
         </div>
+        </div>
+        <div className="pb-3 sm:hidden">
+          <LanguageSwitch locale={locale} label={t.langLabel} onChange={setLocale} stretch />
+        </div>
       </div>
       {open ? (
-        <nav className="border-t border-[#25303D] bg-[#0F141A] px-5 py-3 md:hidden" aria-label={t.openMenu}>
+        <nav className="border-t border-[#25303D] bg-[#0F141A] px-5 py-3 lg:hidden" aria-label={t.openMenu}>
           <ul className="flex flex-col">
             {links.map((link) => (
               <li key={link.href}>
@@ -79,13 +86,19 @@ function LanguageSwitch({
   locale,
   label,
   onChange,
+  stretch = false,
 }: {
   locale: Locale;
   label: string;
   onChange: (locale: Locale) => void;
+  stretch?: boolean;
 }) {
   return (
-    <div className="flex rounded-full border border-[#25303D] bg-[#171E26] p-1" role="group" aria-label={label}>
+    <div
+      className={`flex rounded-full border border-[#25303D] bg-[#171E26] p-1 ${stretch ? "w-full" : ""}`}
+      role="group"
+      aria-label={label}
+    >
       {locales.map((code) => {
         const active = locale === code;
         return (
@@ -94,9 +107,9 @@ function LanguageSwitch({
             type="button"
             aria-pressed={active}
             onClick={() => onChange(code)}
-            className={`h-8 rounded-full px-2.5 text-xs font-bold tracking-wide transition ${
-              active ? "bg-[#10B981] text-[#08130E] shadow-sm" : "text-[#94A3B8] hover:text-[#F8FAFC]"
-            }`}
+            className={`h-8 whitespace-nowrap rounded-full text-xs font-bold tracking-wide transition ${
+              stretch ? "min-w-0 flex-1 px-1" : "px-2.5"
+            } ${active ? "bg-[#10B981] text-[#08130E] shadow-sm" : "text-[#94A3B8] hover:text-[#F8FAFC]"}`}
           >
             {code.toUpperCase()}
           </button>

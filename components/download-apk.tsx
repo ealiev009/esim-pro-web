@@ -5,7 +5,7 @@ import { useI18n } from "@/components/language";
 import { site } from "@/lib/site";
 
 const buttonClass =
-  "inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#10B981] px-6 text-sm font-bold text-[#08130E] shadow-[0_14px_30px_-14px_rgba(16,185,129,0.7)] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]";
+  "inline-flex min-h-12 max-w-full items-center justify-center gap-2 whitespace-normal rounded-full bg-[#10B981] px-6 py-3 text-center text-sm font-bold leading-5 text-[#08130E] shadow-[0_14px_30px_-14px_rgba(16,185,129,0.7)] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]";
 
 export function DownloadApk() {
   const { t } = useI18n();

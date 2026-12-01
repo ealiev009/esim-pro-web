@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { dictionaries, locales, type Locale } from "@/lib/i18n";
+import { dictionaries, htmlLang, locales, type Locale } from "@/lib/i18n";
 
 type LanguageContextValue = {
   locale: Locale;
@@ -21,7 +21,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
-    document.documentElement.lang = next;
+    document.documentElement.lang = htmlLang[next];
     localStorage.setItem(storageKey, next);
     const url = new URL(window.location.href);
     url.searchParams.set("lang", next);
@@ -35,7 +35,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     const next = isLocale(fromQuery) ? fromQuery : saved;
     if (isLocale(next)) {
       setLocaleState(next);
-      document.documentElement.lang = next;
+      document.documentElement.lang = htmlLang[next];
     }
   }, []);
 

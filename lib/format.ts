@@ -1,8 +1,15 @@
 import type { Locale } from "@/lib/i18n";
 
+const priceTag: Record<Locale, string> = {
+  ru: "ru-RU",
+  en: "en-US",
+  az: "az-AZ",
+  kz: "kk-KZ",
+  uz: "uz-UZ",
+};
+
 export function formatPrice(value: number, locale: Locale) {
-  const tag = locale === "ru" ? "ru-RU" : locale === "az" ? "az-AZ" : "en-US";
-  return new Intl.NumberFormat(tag, {
+  return new Intl.NumberFormat(priceTag[locale], {
     style: "currency",
     currency: "USD",
     minimumFractionDigits: 2,
@@ -12,6 +19,8 @@ export function formatPrice(value: number, locale: Locale) {
 export function formatDays(days: number, locale: Locale) {
   if (locale === "en") return `${days} days`;
   if (locale === "az") return `${days} gün`;
+  if (locale === "kz") return `${days} күн`;
+  if (locale === "uz") return `${days} kun`;
 
   const mod10 = days % 10;
   const mod100 = days % 100;
@@ -22,6 +31,6 @@ export function formatDays(days: number, locale: Locale) {
 }
 
 export function formatData(gigabytes: number, locale: Locale) {
-  if (locale === "ru") return `${gigabytes} ГБ`;
+  if (locale === "ru" || locale === "kz") return `${gigabytes} ГБ`;
   return `${gigabytes} GB`;
 }

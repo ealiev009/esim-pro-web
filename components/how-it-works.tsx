@@ -17,7 +17,7 @@ export function HowItWorks() {
               <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#10B981] text-sm font-extrabold text-[#08130E]">
                 0{index + 1}
               </span>
-              <h3 className="mt-5 text-lg font-bold leading-snug text-[#F8FAFC]">{step.title}</h3>
+              <h3 className="mt-5 text-balance text-lg font-bold leading-snug text-[#F8FAFC]">{step.title}</h3>
               <p className="mt-2 text-sm leading-6 text-[#94A3B8]">{step.text}</p>
             </li>
           ))}

@@ -65,11 +65,11 @@ export function Destinations() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#10B981]">{t.plans.cardPay}</p>
+                <p className="mt-3 break-words text-xs font-semibold uppercase leading-5 tracking-wide text-[#10B981]">{t.plans.cardPay}</p>
                 <button
                   type="button"
                   onClick={() => setSelected(plan)}
-                  className="mt-auto inline-flex h-11 items-center justify-center rounded-full bg-[#10B981] text-sm font-bold text-[#08130E] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+                  className="mt-auto inline-flex min-h-11 w-full items-center justify-center whitespace-normal rounded-full bg-[#10B981] px-4 py-2.5 text-center text-sm font-bold leading-5 text-[#08130E] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                 >
                   {t.plans.choose}
                 </button>
