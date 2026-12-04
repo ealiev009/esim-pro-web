@@ -380,7 +380,7 @@ export const az: Dictionary = {
     lead: "Mobil internetin başlanğıc paketləri. Ödənişdən əvvəl tətbiq əhatəni və yekun qiyməti təsdiqləyir.",
     choose: "Tarifi seç",
     from: "başlayaraq",
-    note: "Başlanğıc paketlərin qiyməti USD-dir. Ödəniş Visa və Mastercard bank kartları ilə, o cümlədən Apple Pay və Google Pay ilə edilir. Bu oferta deyil: əhatə və məbləğ silinmədən əvvəl təsdiqlənir.",
+    note: "Başlanğıc paketlərin qiyməti AZN-dir (1 USD = 1.70 AZN). Ödəniş Visa və Mastercard bank kartları ilə, o cümlədən Apple Pay və Google Pay ilə edilir. Bu oferta deyil: əhatə və məbləğ silinmədən əvvəl təsdiqlənir.",
     cardPay: "Bank kartı ilə ödəniş",
     close: "Bağla",
     dialogLabel: "Seçilmiş tarif",

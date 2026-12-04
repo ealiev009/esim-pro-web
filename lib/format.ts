@@ -1,4 +1,5 @@
 import type { Locale } from "@/lib/i18n";
+import { aznFromUsd } from "@/lib/pricing";
 
 const priceTag: Record<Locale, string> = {
   ru: "ru-RU",
@@ -9,11 +10,12 @@ const priceTag: Record<Locale, string> = {
 };
 
 export function formatPrice(value: number, locale: Locale) {
+  const azn = locale === "az";
   return new Intl.NumberFormat(priceTag[locale], {
     style: "currency",
-    currency: "USD",
+    currency: azn ? "AZN" : "USD",
     minimumFractionDigits: 2,
-  }).format(value);
+  }).format(azn ? aznFromUsd(value) : value);
 }
 
 export function formatDays(days: number, locale: Locale) {
