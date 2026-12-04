@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { LegalDocument } from "@/components/legal-document";
+import { InfoPage } from "@/components/info-page";
 
 export const metadata: Metadata = {
-  title: "Политика конфиденциальности",
-  description:
-    "Политика конфиденциальности ESIM PRO: какие данные обрабатываются при заказе eSIM и как запросить их удаление.",
+  title: "Məxfilik Siyasəti",
+  description: "Concierge Pro MMC məxfilik siyasəti və OderoPay ödəniş təhlükəsizliyi.",
   alternates: { canonical: "/privacy" },
 };
 
 export default function PrivacyPage() {
-  return <LegalDocument kind="privacy" />;
+  return <InfoPage kind="privacy" />;
 }

@@ -10,6 +10,8 @@ const links = [
   { href: "/#plans", key: "plans" },
   { href: "/#compatibility", key: "compatibility" },
   { href: "/#how", key: "how" },
+  { href: "/#install", key: "install" },
+  { href: "/#faq", key: "faq" },
   { href: "/#partners", key: "partners" },
 ] as const;
 
@@ -28,7 +30,7 @@ export function Header() {
       <div className="mx-auto max-w-6xl px-4 sm:px-5">
         <div className="flex h-16 items-center justify-between gap-3">
         <Logo />
-        <nav className="hidden min-w-0 items-center gap-4 xl:gap-6 lg:flex" aria-label={t.footer.product}>
+        <nav className="hidden min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-2 lg:flex" aria-label={t.footer.product}>
           {links.map((link) => (
             <Link key={link.href} href={link.href} className="whitespace-nowrap text-sm font-medium text-[#94A3B8] transition hover:text-[#F8FAFC]">
               {t.nav[link.key]}

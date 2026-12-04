@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { LegalDocument } from "@/components/legal-document";
+import { InfoPage } from "@/components/info-page";
 
 export const metadata: Metadata = {
-  title: "Условия использования",
-  description:
-    "Условия использования ESIM PRO: пакеты мобильного интернета, ваучеры турагентств, установка eSIM и возвраты.",
+  title: "İstifadəçi Şərtləri və Çatdırılma Qaydaları",
+  description: "esimpro.pro istifadə və rəqəmsal çatdırılma şərtləri. Concierge Pro MMC, VÖEN 1703105141.",
   alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {
-  return <LegalDocument kind="terms" />;
+  return <InfoPage kind="terms" />;
 }

@@ -3,13 +3,15 @@
 import { useEffect, useId, useState } from "react";
 import { DownloadApk } from "@/components/download-apk";
 import { Flag } from "@/components/flag";
+import { GuestCheckout } from "@/components/guest-checkout";
 import { useI18n } from "@/components/language";
 import { formatData, formatDays, formatPrice } from "@/lib/format";
-import { plans, type Plan } from "@/lib/plans";
+import { plans, type Plan, type PlanTier } from "@/lib/plans";
 
 export function Destinations() {
   const { locale, t } = useI18n();
-  const [selected, setSelected] = useState<Plan | null>(null);
+  const [selected, setSelected] = useState<{ plan: Plan; tier: PlanTier } | null>(null);
+  const [query, setQuery] = useState("");
   const titleId = useId();
 
   useEffect(() => {
@@ -33,9 +35,19 @@ export function Destinations() {
         <div className="mt-3 flex max-w-2xl flex-col gap-3">
           <h2 className="text-3xl font-extrabold tracking-tight text-[#F8FAFC] sm:text-4xl">{t.plans.title}</h2>
           <p className="text-base leading-7 text-[#94A3B8]">{t.plans.lead}</p>
+          <p className="text-sm leading-6 text-[#F59E0B]">{t.plans.starts}</p>
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {plans.map((plan) => (
+        <label className="mt-8 block max-w-md text-sm font-semibold text-[#F8FAFC]" htmlFor="plan-search">
+          {t.plans.search}
+          <input
+            id="plan-search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            className="mt-2 h-11 w-full rounded-2xl border border-[#25303D] bg-[#171E26] px-3 text-sm font-medium text-[#F8FAFC] outline-none focus:border-[#10B981]"
+          />
+        </label>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {plans.filter((plan) => plan.names[locale].toLowerCase().includes(query.trim().toLowerCase())).map((plan) => (
             <li key={plan.id}>
               <article className="flex h-full flex-col rounded-3xl border border-[#25303D] bg-[#171E26] p-5">
                 <div className="flex items-start justify-between gap-3">
@@ -57,18 +69,25 @@ export function Destinations() {
                 </div>
                 <ul className="mt-4 space-y-2">
                   {plan.tiers.map((tier) => (
-                    <li key={`${tier.dataGb}-${tier.days}`} className="flex items-center justify-between gap-3 rounded-2xl border border-[#25303D] bg-[#1E2732] px-3 py-2 text-sm">
-                      <span className="text-[#F8FAFC]">
-                        {formatData(tier.dataGb, locale)} · {formatDays(tier.days, locale)}
-                      </span>
-                      <span className="font-extrabold text-[#F59E0B]">{formatPrice(tier.priceUsd, locale)}</span>
+                    <li key={`${tier.dataGb}-${tier.days}`}>
+                      <button
+                        type="button"
+                        onClick={() => setSelected({ plan, tier })}
+                        className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#25303D] bg-[#1E2732] px-3 py-2 text-left text-sm transition hover:border-[#10B981]"
+                      >
+                        <span className="text-[#F8FAFC]">
+                          {formatData(tier.dataGb, locale)} · {formatDays(tier.days, locale)}
+                        </span>
+                        <span className="font-extrabold text-[#F59E0B]">{formatPrice(tier.priceUsd, locale)}</span>
+                      </button>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 break-words text-xs font-semibold uppercase leading-5 tracking-wide text-[#10B981]">{t.plans.cardPay}</p>
+                <p className="mt-3 text-xs leading-5 text-[#94A3B8]">{t.plans.starts}</p>
+                <p className="mt-2 break-words text-xs font-semibold uppercase leading-5 tracking-wide text-[#10B981]">{t.plans.cardPay}</p>
                 <button
                   type="button"
-                  onClick={() => setSelected(plan)}
+                  onClick={() => setSelected({ plan, tier: plan.tiers[0] })}
                   className="mt-auto inline-flex min-h-11 w-full items-center justify-center whitespace-normal rounded-full bg-[#10B981] px-4 py-2.5 text-center text-sm font-bold leading-5 text-[#08130E] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                 >
                   {t.plans.choose}
@@ -77,6 +96,9 @@ export function Destinations() {
             </li>
           ))}
         </ul>
+        {plans.every((plan) => !plan.names[locale].toLowerCase().includes(query.trim().toLowerCase())) ? (
+          <p className="mt-6 text-sm text-[#94A3B8]">{t.plans.emptySearch}</p>
+        ) : null}
         <p className="mt-6 max-w-3xl text-sm leading-6 text-[#94A3B8]">{t.plans.note}</p>
       </div>
 
@@ -86,15 +108,15 @@ export function Destinations() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="w-full max-w-md rounded-3xl border border-[#25303D] bg-[#1E2732] p-6 shadow-2xl"
+            className="max-h-[min(100dvh-2rem,44rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[#25303D] bg-[#1E2732] p-6 shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#10B981]">{t.plans.dialogLabel}</p>
                 <h3 id={titleId} className="mt-2 flex items-center gap-3 text-2xl font-extrabold text-[#F8FAFC]">
-                  <Flag id={selected.id} />
-                  {selected.names[locale]}
+                  <Flag id={selected.plan.id} />
+                  {selected.plan.names[locale]}
                 </h3>
               </div>
               <button
@@ -106,14 +128,18 @@ export function Destinations() {
                 {t.plans.close}
               </button>
             </div>
-            <p className="mt-4 text-3xl font-extrabold text-[#F59E0B]">{formatPrice(selected.priceUsd, locale)}</p>
+            <p className="mt-4 text-3xl font-extrabold text-[#F59E0B]">{formatPrice(selected.tier.priceUsd, locale)}</p>
             <p className="mt-1 text-sm text-[#94A3B8]">
-              {formatData(selected.dataGb, locale)} · {formatDays(selected.days, locale)}
-              {selected.detail ? ` · ${selected.detail[locale]}` : ""}
+              {formatData(selected.tier.dataGb, locale)} · {formatDays(selected.tier.days, locale)}
+              {selected.plan.detail ? ` · ${selected.plan.detail[locale]}` : ""}
             </p>
             <p className="mt-4 text-sm leading-6 text-[#94A3B8]">{t.plans.includes}</p>
             <p className="mt-2 text-sm leading-6 text-[#94A3B8]">{t.plans.validity}</p>
             <p className="mt-2 text-sm leading-6 text-[#94A3B8]">{t.plans.inApp}</p>
+            <GuestCheckout
+              amountUsd={selected.tier.priceUsd}
+              planName={`${selected.plan.names[locale]} ${formatData(selected.tier.dataGb, locale)}`}
+            />
             <div className="mt-6">
               <DownloadApk />
             </div>

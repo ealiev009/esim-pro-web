@@ -3,6 +3,7 @@
 import { DownloadApk } from "@/components/download-apk";
 import { PhoneMock } from "@/components/phone-mock";
 import { useI18n } from "@/components/language";
+import { whatsappHref } from "@/lib/site";
 
 export function Hero() {
   const { t } = useI18n();
@@ -22,6 +23,12 @@ export function Hero() {
           <p className="mt-5 max-w-xl text-lg leading-8 text-[#94A3B8]">{t.hero.lead}</p>
           <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
             <DownloadApk />
+            <a
+              className="inline-flex min-h-12 max-w-full items-center justify-center whitespace-normal rounded-full border border-[#25303D] bg-[#171E26] px-5 py-3 text-center text-sm font-semibold leading-5 text-[#F8FAFC]"
+              href={whatsappHref(t.supportCta)}
+            >
+              {t.supportCta}
+            </a>
             <button
               type="button"
               disabled
