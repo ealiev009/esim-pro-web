@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
+import Image from "next/image";
 import { DownloadApk } from "@/components/download-apk";
 import { Flag } from "@/components/flag";
 import { GuestCheckout } from "@/components/guest-checkout";
@@ -49,25 +50,32 @@ export function Destinations() {
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {plans.filter((plan) => plan.names[locale].toLowerCase().includes(query.trim().toLowerCase())).map((plan) => (
             <li key={plan.id}>
-              <article className="flex h-full flex-col rounded-3xl border border-[#25303D] bg-[#171E26] p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <Flag id={plan.id} className="h-8 w-11" />
-                    <div>
-                      <h3 className="text-lg font-bold text-[#F8FAFC]">{plan.names[locale]}</h3>
-                      <p className="text-sm text-[#94A3B8]">
-                        {formatData(plan.dataGb, locale)} · {formatDays(plan.days, locale)}
-                      </p>
+              <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#25303D] bg-[#171E26]">
+                <div className="relative h-40">
+                  <Image
+                    src={plan.photo.src}
+                    alt={plan.photo.city[locale]}
+                    fill
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 360px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#171E26] via-[#0F141A]/80 to-[#0F141A]/35" />
+                  <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <Flag id={plan.id} className="h-8 w-11" />
+                      <div className="min-w-0">
+                        <h3 className="truncate text-lg font-bold text-[#F8FAFC]">{plan.names[locale]}</h3>
+                        <p className="truncate text-sm text-[#E2E8F0]">{plan.photo.city[locale]}</p>
+                      </div>
                     </div>
+                    <p className="shrink-0 text-right">
+                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#E2E8F0]">{t.plans.from}</span>
+                      <span className="text-lg font-extrabold text-[#F59E0B]">{formatPrice(plan.priceUsd, locale)}</span>
+                    </p>
                   </div>
-                  <p className="text-right">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#94A3B8]">{t.plans.from}</span>
-                    <span className="text-lg font-extrabold text-[#F59E0B]">
-                      {formatPrice(plan.priceUsd, locale)}
-                    </span>
-                  </p>
                 </div>
-                <ul className="mt-4 space-y-2">
+                <div className="flex flex-1 flex-col px-5 pb-5">
+                <ul className="space-y-2">
                   {plan.tiers.map((tier) => (
                     <li key={`${tier.dataGb}-${tier.days}`}>
                       <button
@@ -92,6 +100,7 @@ export function Destinations() {
                 >
                   {t.plans.choose}
                 </button>
+                </div>
               </article>
             </li>
           ))}
@@ -100,6 +109,7 @@ export function Destinations() {
           <p className="mt-6 text-sm text-[#94A3B8]">{t.plans.emptySearch}</p>
         ) : null}
         <p className="mt-6 max-w-3xl text-sm leading-6 text-[#94A3B8]">{t.plans.note}</p>
+        <p className="mt-2 text-xs text-[#94A3B8]">{t.plans.photos}</p>
       </div>
 
       {selected ? (
@@ -108,9 +118,20 @@ export function Destinations() {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="max-h-[min(100dvh-2rem,44rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[#25303D] bg-[#1E2732] p-6 shadow-2xl"
+            className="max-h-[min(100dvh-2rem,44rem)] w-full max-w-md overflow-y-auto rounded-3xl border border-[#25303D] bg-[#1E2732] shadow-2xl"
             onClick={(event) => event.stopPropagation()}
           >
+            <div className="relative h-36">
+              <Image
+                src={selected.plan.photo.src}
+                alt={selected.plan.photo.city[locale]}
+                fill
+                sizes="(max-width: 768px) 100vw, 28rem"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1E2732] via-[#0F141A]/75 to-[#0F141A]/30" />
+            </div>
+            <div className="p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#10B981]">{t.plans.dialogLabel}</p>
@@ -118,6 +139,7 @@ export function Destinations() {
                   <Flag id={selected.plan.id} />
                   {selected.plan.names[locale]}
                 </h3>
+                <p className="mt-1 text-sm text-[#E2E8F0]">{selected.plan.photo.city[locale]}</p>
               </div>
               <button
                 type="button"
@@ -142,6 +164,7 @@ export function Destinations() {
             />
             <div className="mt-6">
               <DownloadApk />
+            </div>
             </div>
           </div>
         </div>
