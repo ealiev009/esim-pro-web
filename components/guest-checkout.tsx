@@ -41,7 +41,19 @@ function gatewayMessage(payload: CheckoutPayload) {
   return details.errorDescription || details.errorMessage || details.message || "";
 }
 
-export function GuestCheckout({ amountUsd, planName }: { amountUsd: number; planName: string }) {
+export function GuestCheckout({
+  amountUsd,
+  planName,
+  countryCode,
+  dataGb,
+  days,
+}: {
+  amountUsd: number;
+  planName: string;
+  countryCode: string;
+  dataGb: number;
+  days: number;
+}) {
   const { locale, t } = useI18n();
   const [email, setEmail] = useState("");
   const [createAccount, setCreateAccount] = useState(true);
@@ -60,14 +72,27 @@ export function GuestCheckout({ amountUsd, planName }: { amountUsd: number; plan
     setError("");
     setStatus("");
     try {
+      const catalogResponse = await fetch(`${apiUrl}/api/packages?country=${encodeURIComponent(countryCode)}`, {
+        headers: { Accept: "application/json" },
+      });
+      const catalog = (await catalogResponse.json().catch(() => null)) as { plans?: Array<{ id?: string; dataGb?: number; validityDays?: number; retailPrice?: number }> } | null;
+      const plans = Array.isArray(catalog?.plans) ? catalog.plans : [];
+      const match = plans.find((plan) => Number(plan.dataGb) === Number(dataGb) && Number(plan.validityDays) === Number(days));
+      const retail = Number(match?.retailPrice);
+      if (!catalogResponse.ok || !match?.id || !Number.isFinite(retail) || Math.abs(retail - amountUsd) > 1) {
+        setError(t.guest.error);
+        return;
+      }
       const response = await fetch(`${apiUrl}/api/payments/odero/checkout`, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           userId: createAccount ? address : guestId(),
-          amountUsd,
+          amountUsd: retail,
           currency: locale === "az" ? "AZN" : "USD",
           locale,
+          packageId: match.id,
+          countryCode,
           customerEmail: address,
           description: `ESIM PRO ${planName}`,
           saveCard: false,

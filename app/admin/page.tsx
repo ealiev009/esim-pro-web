@@ -147,11 +147,6 @@ export default function AdminPage() {
   const [query, setQuery] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-  const [topupUser, setTopupUser] = useState<AdminUser | null>(null);
-  const [amount, setAmount] = useState("");
-  const [note, setNote] = useState("");
-  const [topupError, setTopupError] = useState("");
-  const [saving, setSaving] = useState(false);
 
   async function load(nextSecret: string) {
     setLoading(true);
@@ -250,31 +245,6 @@ export default function AdminPage() {
     URL.revokeObjectURL(url);
   }
 
-  async function submitTopup() {
-    if (!topupUser) return;
-    const amountUsd = Number(amount.replace(",", "."));
-    if (!Number.isFinite(amountUsd) || amountUsd < 0.01) {
-      setTopupError("Введите сумму от $0.01");
-      return;
-    }
-    setSaving(true);
-    setTopupError("");
-    try {
-      await adminFetch(secret, `/api/admin/users/${encodeURIComponent(topupUser.userId)}/topup`, {
-        method: "POST",
-        body: JSON.stringify({ amountUsd, note }),
-      });
-      setTopupUser(null);
-      setAmount("");
-      setNote("");
-      await load(secret);
-    } catch (caught) {
-      setTopupError(caught instanceof Error ? caught.message : "Не удалось пополнить баланс");
-    } finally {
-      setSaving(false);
-    }
-  }
-
   if (!ready) return null;
 
   if (!secret || !stats) {
@@ -344,11 +314,10 @@ export default function AdminPage() {
       </div>
       {error ? <p className="mt-4 text-sm text-[#F87171]">{error}</p> : null}
 
-      <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+      <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <Kpi title="Чистая прибыль" value={money(stats.netProfitUsd)} hint={`Маржа ${margin.toFixed(1)}%${stats.markupMultiplier != null ? ` · наценка ×${stats.markupMultiplier.toFixed(2)}` : stats.markupPercent != null ? ` · наценка +${stats.markupPercent}%` : ""}`} />
         <Kpi title="Выручка / себестоимость" value={money(stats.totalRevenueUsd)} hint={`Закупка ${money(stats.totalCostUsd)}`} />
-        <Kpi title="Баланс eSIM Access" value={money(stats.esimAccessMasterBalance)} hint="Живой баланс аккаунта" />
-        <Kpi title="Загружено / на кошельках" value={money(stats.totalUserTopupsUsd)} hint={`Остаток ${money(stats.totalUserWalletBalancesUsd)}`} />
+        <Kpi title="Баланс eSIM Access" value={money(stats.esimAccessMasterBalance)} hint="Живой баланс аккаунта поставщика" />
         <Kpi title="Продано eSIM" value={`${stats.totalEsimsSold} / ${stats.activeEsimsCount}`} hint="Всего / активных в сети" />
       </div>
 
@@ -356,8 +325,8 @@ export default function AdminPage() {
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex rounded-full bg-[#1E2732] p-1">
             <TabButton active={tab === "orders"} onClick={() => setTab("orders")}>Заказы и расход трафика eSIM</TabButton>
-            <TabButton active={tab === "users"} onClick={() => setTab("users")}>Клиенты и балансы</TabButton>
-            <TabButton active={tab === "cards"} onClick={() => setTab("cards")}>Stripe / Card</TabButton>
+            <TabButton active={tab === "users"} onClick={() => setTab("users")}>Клиенты</TabButton>
+            <TabButton active={tab === "cards"} onClick={() => setTab("cards")}>Оплаты картой</TabButton>
           </div>
           <input
             value={query}
@@ -428,11 +397,8 @@ export default function AdminPage() {
                 <tr>
                   <th className="px-3 py-2 font-semibold">User ID</th>
                   <th className="px-3 py-2 font-semibold">Регистрация</th>
-                  <th className="px-3 py-2 font-semibold">Загружено</th>
                   <th className="px-3 py-2 font-semibold">Потрачено</th>
-                  <th className="px-3 py-2 font-semibold">Баланс</th>
                   <th className="px-3 py-2 font-semibold">eSIM</th>
-                  <th className="px-3 py-2 font-semibold" />
                 </tr>
               </thead>
               <tbody>
@@ -440,24 +406,8 @@ export default function AdminPage() {
                   <tr key={user.userId} className="border-t border-[#25303D]">
                     <td className="px-3 py-3 font-medium text-[#F8FAFC]">{user.userId}</td>
                     <td className="px-3 py-3 text-[#94A3B8]">{when(user.createdAt)}</td>
-                    <td className="px-3 py-3">{money(user.totalDepositedUsd)}</td>
                     <td className="px-3 py-3">{money(user.totalSpentUsd)}</td>
-                    <td className="px-3 py-3 font-semibold">{money(user.currentBalanceUsd)}</td>
                     <td className="px-3 py-3">{user.esimsCount}</td>
-                    <td className="px-3 py-3 text-right">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTopupUser(user);
-                          setAmount("");
-                          setNote("");
-                          setTopupError("");
-                        }}
-                        className="h-9 rounded-full border border-[#10B981] px-3 text-xs font-bold text-[#10B981]"
-                      >
-                        + Пополнить баланс
-                      </button>
-                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -483,43 +433,16 @@ export default function AdminPage() {
                     <td className="px-3 py-3 font-medium text-[#F8FAFC]">{item.userId}</td>
                     <td className="px-3 py-3 font-semibold">{money(item.amountUsd)}</td>
                     <td className="px-3 py-3">
-                      <span className="whitespace-nowrap rounded-full bg-[rgba(16,185,129,0.14)] px-2.5 py-1 text-xs font-bold text-[#10B981]">Stripe / Card</span>
+                      <span className="whitespace-nowrap rounded-full bg-[rgba(16,185,129,0.14)] px-2.5 py-1 text-xs font-bold text-[#10B981]">Card</span>
                     </td>
                   </tr>
                 ))}
               </tbody>
             </table>
-            {cardTopups.length === 0 ? <p className="px-3 py-8 text-sm text-[#94A3B8]">Карточных пополнений пока нет.</p> : null}
+            {cardTopups.length === 0 ? <p className="px-3 py-8 text-sm text-[#94A3B8]">Оплат картой пока нет.</p> : null}
           </div>
         ) : null}
       </div>
-
-      {topupUser ? (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4" onClick={() => setTopupUser(null)}>
-          <form
-            className="w-full max-w-md rounded-3xl bg-[#171E26] p-6"
-            onClick={(event) => event.stopPropagation()}
-            onSubmit={(event) => {
-              event.preventDefault();
-              void submitTopup();
-            }}
-          >
-            <h2 className="text-xl font-extrabold text-[#F8FAFC]">Пополнить баланс</h2>
-            <p className="mt-1 text-sm text-[#94A3B8]">{topupUser.userId}</p>
-            <label className="mt-5 block text-sm font-semibold" htmlFor="topup-amount">Сумма, USD</label>
-            <input id="topup-amount" inputMode="decimal" value={amount} onChange={(event) => setAmount(event.target.value)} className="mt-2 h-12 w-full rounded-2xl border border-[#25303D] bg-[#0F141A] px-4 text-[#F8FAFC]" />
-            <label className="mt-4 block text-sm font-semibold" htmlFor="topup-note">Комментарий</label>
-            <input id="topup-note" value={note} onChange={(event) => setNote(event.target.value)} className="mt-2 h-12 w-full rounded-2xl border border-[#25303D] bg-[#0F141A] px-4 text-[#F8FAFC]" />
-            {topupError ? <p className="mt-3 text-sm text-[#F87171]">{topupError}</p> : null}
-            <div className="mt-5 flex justify-end gap-2">
-              <button type="button" onClick={() => setTopupUser(null)} className="h-11 rounded-full px-4 text-sm font-semibold text-[#94A3B8]">Отмена</button>
-              <button type="submit" disabled={saving} className="h-11 rounded-full bg-[#10B981] px-5 text-sm font-bold text-[#08130E] disabled:opacity-60">
-                {saving ? "Сохраняем…" : "Пополнить"}
-              </button>
-            </div>
-          </form>
-        </div>
-      ) : null}
     </section>
   );
 }

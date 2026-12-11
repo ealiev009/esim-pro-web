@@ -56,7 +56,7 @@ export const ru = {
     starts: "Срок пакета начинается при подключении к сети в стране назначения, а не в момент оплаты.",
     search: "Найти страну",
     emptySearch: "Такой страны нет в стартовом каталоге.",
-    inApp: "Оформить можно в приложении после установки.",
+    inApp: "Оплата выбранного пакета картой, Apple Pay или Google Pay.",
   },
   compat: {
     kicker: "Устройства",
@@ -136,7 +136,7 @@ export const ru = {
     empty: "Платёж принят без страницы оплаты. Проверьте статус в приложении или напишите в поддержку.",
     currency: "Оплата картой в AZN через OderoPay.",
     error: "Оплата сейчас не открылась. Напишите в поддержку или установите приложение.",
-    note: "Оплата проходит на странице OderoPay. Деньги зачисляются на баланс ESIM PRO этого email, профиль eSIM устанавливается в приложении.",
+    note: "Оплата картой, Apple Pay или Google Pay на странице OderoPay сразу за выбранный пакет.",
   },
   supportCta: "WhatsApp: заказ и помощь с установкой",
   installHelp: {
@@ -225,7 +225,7 @@ export const en: Dictionary = {
     starts: "The plan starts when you connect to a network in the destination country, not when you pay.",
     search: "Find a country",
     emptySearch: "That country is not in the starter catalog.",
-    inApp: "Checkout is completed in the app after you install it.",
+    inApp: "Pay for this plan by card, Apple Pay, or Google Pay.",
   },
   compat: {
     kicker: "Devices",
@@ -305,7 +305,7 @@ export const en: Dictionary = {
     empty: "The payment was accepted without a checkout page. Check the status in the app or contact support.",
     currency: "Card payment in AZN through OderoPay.",
     error: "Payment did not open. Contact support or install the app.",
-    note: "Payment opens on the OderoPay page. The amount is added to the ESIM PRO balance for this email, and the eSIM profile is installed in the app.",
+    note: "Card, Apple Pay, or Google Pay on the OderoPay page pays for the selected plan directly.",
   },
   supportCta: "WhatsApp: order and install help",
   installHelp: {
@@ -392,7 +392,7 @@ export const az: Dictionary = {
     starts: "Paket müddəti ödəniş anında yox, təyinat ölkəsində şəbəkəyə qoşulanda başlayır.",
     search: "Ölkə tap",
     emptySearch: "Bu ölkə başlanğıc kataloqda yoxdur.",
-    inApp: "Rəsmiləşdirmə tətbiq quraşdırıldıqdan sonra orada aparılır.",
+    inApp: "Seçilmiş paket kart, Apple Pay və ya Google Pay ilə ödənilir.",
   },
   compat: {
     kicker: "Cihazlar",
@@ -472,7 +472,7 @@ export const az: Dictionary = {
     empty: "Ödəniş səhifəsiz qəbul olundu. Statusu tətbiqdə yoxlayın və ya dəstəyə yazın.",
     currency: "Kartla ödəniş AZN ilə OderoPay üzərindən.",
     error: "Ödəniş açılmadı. Dəstəyə yazın və ya tətbiqi quraşdırın.",
-    note: "Ödəniş OderoPay səhifəsində keçir. Məbləğ bu emailin ESIM PRO balansına yazılır, eSIM profili tətbiqdə quraşdırılır.",
+    note: "Seçilmiş paket üçün ödəniş OderoPay səhifəsində kart, Apple Pay və ya Google Pay ilə birbaşa keçir.",
   },
   supportCta: "WhatsApp: sifariş və quraşdırma köməyi",
   installHelp: {
@@ -559,7 +559,7 @@ export const kz: Dictionary = {
     starts: "Пакет мерзімі төлем кезінде емес, баратын елде желіге қосылғанда басталады.",
     search: "Елді табу",
     emptySearch: "Бұл ел бастапқы каталогта жоқ.",
-    inApp: "Рәсімдеу қолданба орнатылғаннан кейін сонда жүргізіледі.",
+    inApp: "Таңдалған пакет карта, Apple Pay немесе Google Pay арқылы төленеді.",
   },
   compat: {
     kicker: "Құрылғылар",
@@ -639,7 +639,7 @@ export const kz: Dictionary = {
     empty: "Төлем бетсіз қабылданды. Күйін қолданбада тексеріңіз немесе қолдауға жазыңыз.",
     currency: "Картамен төлем AZN валютасында OderoPay арқылы.",
     error: "Төлем ашылмады. Қолдауға жазыңыз немесе қолданбаны орнатыңыз.",
-    note: "Төлем OderoPay бетінде өтеді. Сома осы email-дің ESIM PRO балансына түседі, eSIM профилі қолданбада орнатылады.",
+    note: "Таңдалған пакет үшін төлем OderoPay бетінде карта, Apple Pay немесе Google Pay арқылы тікелей өтеді.",
   },
   supportCta: "WhatsApp: тапсырыс және орнату көмегі",
   installHelp: {
@@ -726,7 +726,7 @@ export const uz: Dictionary = {
     starts: "Paket muddati to‘lov paytida emas, boriladigan mamlakatda tarmoqqa ulanganida boshlanadi.",
     search: "Mamlakatni topish",
     emptySearch: "Bu mamlakat boshlang‘ich katalogda yo‘q.",
-    inApp: "Rasmiylashtirish ilova o‘rnatilgandan keyin uning ichida amalga oshiriladi.",
+    inApp: "Tanlangan paket karta, Apple Pay yoki Google Pay bilan to‘lanadi.",
   },
   compat: {
     kicker: "Qurilmalar",
@@ -806,7 +806,7 @@ export const uz: Dictionary = {
     empty: "To‘lov sahifasiz qabul qilindi. Holatni ilovada tekshiring yoki qo‘llab-quvvatlashga yozing.",
     currency: "Karta to‘lovi AZN da OderoPay orqali.",
     error: "To‘lov ochilmadi. Qo‘llab-quvvatlashga yozing yoki ilovani o‘rnating.",
-    note: "To‘lov OderoPay sahifasida o‘tadi. Summa shu emailning ESIM PRO balansiga tushadi, eSIM profili ilovada o‘rnatiladi.",
+    note: "Tanlangan paket uchun to‘lov OderoPay sahifasida karta, Apple Pay yoki Google Pay bilan bevosita o‘tadi.",
   },
   supportCta: "WhatsApp: buyurtma va o‘rnatish yordami",
   installHelp: {

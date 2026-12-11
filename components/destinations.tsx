@@ -161,6 +161,9 @@ export function Destinations() {
             <GuestCheckout
               amountUsd={selected.tier.priceUsd}
               planName={`${selected.plan.names[locale]} ${formatData(selected.tier.dataGb, locale)}`}
+              countryCode={selected.plan.id}
+              dataGb={selected.tier.dataGb}
+              days={selected.tier.days}
             />
             <div className="mt-6">
               <DownloadApk />
