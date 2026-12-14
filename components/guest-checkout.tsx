@@ -57,13 +57,6 @@ function money(value: number) {
   return Math.round(value * 100) / 100;
 }
 
-function guestId() {
-  const alphabet = "abcdefghijklmnopqrstuvwxyz23456789";
-  let body = "";
-  for (let index = 0; index < 10; index += 1) body += alphabet[Math.floor(Math.random() * alphabet.length)];
-  return `gst_${body}`;
-}
-
 function nestedPayload(payload: CheckoutPayload) {
   return payload.data && typeof payload.data === "object" ? payload.data : undefined;
 }
@@ -178,7 +171,7 @@ export function GuestCheckout({
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          userId: createAccount ? address : guestId(),
+          userId: address,
           amountUsd: money(Math.max(amountUsd, retail)),
           currency: locale === "az" ? "AZN" : "USD",
           locale,
@@ -268,6 +261,7 @@ export function GuestCheckout({
         {busy ? t.guest.paying : t.guest.pay}
       </button>
       <p className="text-sm leading-6 text-[#94A3B8]">{t.guest.currency}</p>
+      <p className="text-sm leading-6 text-[#94A3B8]">{t.guest.repeat}</p>
       {status ? <p className="text-sm leading-6 text-[#F59E0B]">{status}</p> : null}
       {error ? <p className="text-sm leading-6 text-[#F87171]">{error}</p> : null}
       <p className="text-sm leading-6 text-[#94A3B8]">{t.guest.note}</p>

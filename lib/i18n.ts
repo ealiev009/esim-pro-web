@@ -141,6 +141,7 @@ export const ru = {
     catalogMissing: "В каталоге нет пакета {gb} ГБ на {days} дней. Ближайший: {nearest}.",
     catalogPrice: "У пакета {gb} ГБ / {days} дней нет цены в каталоге.",
     note: "Оплата картой, Apple Pay или Google Pay на странице OderoPay сразу за выбранный пакет.",
+    repeat: "Если eSIM этой страны уже куплена на этот email, пакет добавится на неё. Заново устанавливать не нужно.",
   },
   supportCta: "WhatsApp: заказ и помощь с установкой",
   installHelp: {
@@ -314,6 +315,7 @@ export const en: Dictionary = {
     catalogMissing: "The catalog has no {gb} GB / {days} day plan. Closest: {nearest}.",
     catalogPrice: "The {gb} GB / {days} day plan has no catalog price.",
     note: "Card, Apple Pay, or Google Pay on the OderoPay page pays for the selected plan directly.",
+    repeat: "If this country is already on an eSIM bought with this email, the plan is added to it. You do not install it again.",
   },
   supportCta: "WhatsApp: order and install help",
   installHelp: {
@@ -485,6 +487,7 @@ export const az: Dictionary = {
     catalogMissing: "Kataloqda {gb} GB / {days} gün paket yoxdur. Ən yaxın: {nearest}.",
     catalogPrice: "{gb} GB / {days} gün paketin kataloq qiyməti yoxdur.",
     note: "Seçilmiş paket üçün ödəniş OderoPay səhifəsində kart, Apple Pay və ya Google Pay ilə birbaşa keçir.",
+    repeat: "Bu ölkənin eSIM-i artıq bu email ilə alınıbsa, paket həmin karta əlavə olunur. Yenidən quraşdırmaq lazım deyil.",
   },
   supportCta: "WhatsApp: sifariş və quraşdırma köməyi",
   installHelp: {
@@ -656,6 +659,7 @@ export const kz: Dictionary = {
     catalogMissing: "Каталогта {gb} ГБ / {days} күн пакеті жоқ. Ең жақыны: {nearest}.",
     catalogPrice: "{gb} ГБ / {days} күн пакетінің каталог бағасы жоқ.",
     note: "Таңдалған пакет үшін төлем OderoPay бетінде карта, Apple Pay немесе Google Pay арқылы тікелей өтеді.",
+    repeat: "Бұл елдің eSIM-і осы email-мен алынған болса, пакет соған қосылады. Қайта орнату керек емес.",
   },
   supportCta: "WhatsApp: тапсырыс және орнату көмегі",
   installHelp: {
@@ -827,6 +831,7 @@ export const uz: Dictionary = {
     catalogMissing: "Katalogda {gb} GB / {days} kunlik paket yo‘q. Eng yaqini: {nearest}.",
     catalogPrice: "{gb} GB / {days} kunlik paketning katalog narxi yo‘q.",
     note: "Tanlangan paket uchun to‘lov OderoPay sahifasida karta, Apple Pay yoki Google Pay bilan bevosita o‘tadi.",
+    repeat: "Bu mamlakat eSIM-i shu email bilan olingan bo‘lsa, paket o‘sha kartaga qo‘shiladi. Qayta o‘rnatish shart emas.",
   },
   supportCta: "WhatsApp: buyurtma va o‘rnatish yordami",
   installHelp: {
