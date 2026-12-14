@@ -7,6 +7,20 @@ import { site, whatsappHref } from "@/lib/site";
 
 const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "https://esimpro-api.onrender.com").replace(/\/$/, "");
 
+type CatalogPlan = {
+  id?: string;
+  dataGb?: number | null;
+  validityDays?: number;
+  days?: number;
+  retailPrice?: number;
+};
+
+type CatalogPayload = {
+  plans?: CatalogPlan[];
+  destination?: { plans?: CatalogPlan[] };
+  error?: string;
+};
+
 type CheckoutPayload = {
   pageUrl?: string;
   checkoutUrl?: string;
@@ -15,6 +29,28 @@ type CheckoutPayload = {
   items?: unknown;
   data?: CheckoutPayload | null;
 };
+
+function fill(template: string, values: Record<string, string | number>) {
+  return Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{${key}}`, String(value)), template);
+}
+
+function planDays(plan: CatalogPlan) {
+  const days = Number(plan.validityDays ?? plan.days);
+  return Number.isFinite(days) ? days : Number.NaN;
+}
+
+function planDistance(plan: CatalogPlan, dataGb: number, days: number) {
+  const gb = Number(plan.dataGb);
+  const validity = planDays(plan);
+  if (!Number.isFinite(gb) || !Number.isFinite(validity)) return Number.POSITIVE_INFINITY;
+  return Math.abs(gb - dataGb) * 2 + Math.abs(validity - days);
+}
+
+function matchingPlan(plans: CatalogPlan[], dataGb: number, days: number) {
+  return plans
+    .filter((plan) => plan.id && planDistance(plan, dataGb, days) <= 0.5)
+    .sort((left, right) => planDistance(left, dataGb, days) - planDistance(right, dataGb, days))[0];
+}
 
 function guestId() {
   const alphabet = "abcdefghijklmnopqrstuvwxyz23456789";
@@ -75,12 +111,31 @@ export function GuestCheckout({
       const catalogResponse = await fetch(`${apiUrl}/api/packages?country=${encodeURIComponent(countryCode)}`, {
         headers: { Accept: "application/json" },
       });
-      const catalog = (await catalogResponse.json().catch(() => null)) as { plans?: Array<{ id?: string; dataGb?: number; validityDays?: number; retailPrice?: number }> } | null;
-      const plans = Array.isArray(catalog?.plans) ? catalog.plans : [];
-      const match = plans.find((plan) => Number(plan.dataGb) === Number(dataGb) && Number(plan.validityDays) === Number(days));
+      const catalog = (await catalogResponse.json().catch(() => null)) as CatalogPayload | null;
+      const listed = Array.isArray(catalog?.plans) ? catalog.plans : [];
+      const nested = Array.isArray(catalog?.destination?.plans) ? catalog.destination.plans : [];
+      const plans = listed.length ? listed : nested;
+      if (!catalogResponse.ok || !catalog) {
+        const detail = catalog?.error || t.guest.error;
+        setError(fill(t.guest.catalogHttp, { status: catalogResponse.status, detail }));
+        return;
+      }
+      if (!plans.length) {
+        setError(t.guest.catalogEmpty);
+        return;
+      }
+      const match = matchingPlan(plans, dataGb, days);
       const retail = Number(match?.retailPrice);
-      if (!catalogResponse.ok || !match?.id || !Number.isFinite(retail) || Math.abs(retail - amountUsd) > 1) {
-        setError(t.guest.error);
+      if (!match?.id) {
+        const nearest = [...plans].sort((left, right) => planDistance(left, dataGb, days) - planDistance(right, dataGb, days))[0];
+        const nearestLabel = nearest
+          ? `${Number(nearest.dataGb)} / ${planDays(nearest)} · $${Number(nearest.retailPrice)}`
+          : "—";
+        setError(fill(t.guest.catalogMissing, { gb: dataGb, days, nearest: nearestLabel }));
+        return;
+      }
+      if (!Number.isFinite(retail) || retail <= 0) {
+        setError(fill(t.guest.catalogPrice, { gb: dataGb, days }));
         return;
       }
       const response = await fetch(`${apiUrl}/api/payments/odero/checkout`, {
