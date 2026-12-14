@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import Image from "next/image";
 import { DownloadApk } from "@/components/download-apk";
 import { Flag } from "@/components/flag";
@@ -12,13 +12,25 @@ import { plans, type Plan, type PlanTier } from "@/lib/plans";
 export function Destinations() {
   const { locale, t } = useI18n();
   const [selected, setSelected] = useState<{ plan: Plan; tier: PlanTier } | null>(null);
+  const [chargedUsd, setChargedUsd] = useState<number | null>(null);
   const [query, setQuery] = useState("");
+  const rememberPrice = useCallback((usd: number) => {
+    setChargedUsd((current) => (current === usd ? current : usd));
+  }, []);
   const titleId = useId();
+
+  const openPlan = (plan: Plan, tier: PlanTier) => {
+    setChargedUsd(null);
+    setSelected({ plan, tier });
+  };
 
   useEffect(() => {
     if (!selected) return;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") {
+        setChargedUsd(null);
+        setSelected(null);
+      }
     };
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -80,7 +92,7 @@ export function Destinations() {
                     <li key={`${tier.dataGb}-${tier.days}`}>
                       <button
                         type="button"
-                        onClick={() => setSelected({ plan, tier })}
+                        onClick={() => openPlan(plan, tier)}
                         className="flex w-full items-center justify-between gap-3 rounded-2xl border border-[#25303D] bg-[#1E2732] px-3 py-2 text-left text-sm transition hover:border-[#10B981]"
                       >
                         <span className="text-[#F8FAFC]">
@@ -95,7 +107,7 @@ export function Destinations() {
                 <p className="mt-2 break-words text-xs font-semibold uppercase leading-5 tracking-wide text-[#10B981]">{t.plans.cardPay}</p>
                 <button
                   type="button"
-                  onClick={() => setSelected({ plan, tier: plan.tiers[0] })}
+                  onClick={() => openPlan(plan, plan.tiers[0])}
                   className="mt-auto inline-flex min-h-11 w-full items-center justify-center whitespace-normal rounded-full bg-[#10B981] px-4 py-2.5 text-center text-sm font-bold leading-5 text-[#08130E] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
                 >
                   {t.plans.choose}
@@ -113,7 +125,7 @@ export function Destinations() {
       </div>
 
       {selected ? (
-        <div className="fixed inset-0 z-50 grid place-items-end bg-black/70 p-4 sm:place-items-center" onClick={() => setSelected(null)}>
+        <div className="fixed inset-0 z-50 grid place-items-end bg-black/70 p-4 sm:place-items-center" onClick={() => { setChargedUsd(null); setSelected(null); }}>
           <div
             role="dialog"
             aria-modal="true"
@@ -144,13 +156,13 @@ export function Destinations() {
               <button
                 type="button"
                 autoFocus
-                onClick={() => setSelected(null)}
+                onClick={() => { setChargedUsd(null); setSelected(null); }}
                 className="rounded-full px-3 py-1.5 text-sm font-semibold text-[#94A3B8] hover:bg-[#171E26]"
               >
                 {t.plans.close}
               </button>
             </div>
-            <p className="mt-4 text-3xl font-extrabold text-[#F59E0B]">{formatPrice(selected.tier.priceUsd, locale)}</p>
+            <p className="mt-4 text-3xl font-extrabold text-[#F59E0B]">{formatPrice(chargedUsd ?? selected.tier.priceUsd, locale)}</p>
             <p className="mt-1 text-sm text-[#94A3B8]">
               {formatData(selected.tier.dataGb, locale)} · {formatDays(selected.tier.days, locale)}
               {selected.plan.detail ? ` · ${selected.plan.detail[locale]}` : ""}
@@ -160,6 +172,7 @@ export function Destinations() {
             <p className="mt-2 text-sm leading-6 text-[#94A3B8]">{t.plans.inApp}</p>
             <GuestCheckout
               amountUsd={selected.tier.priceUsd}
+              onPrice={rememberPrice}
               planName={`${selected.plan.names[locale]} ${formatData(selected.tier.dataGb, locale)}`}
               countryCode={selected.plan.id}
               dataGb={selected.tier.dataGb}

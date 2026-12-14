@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useI18n } from "@/components/language";
 import { formatPrice } from "@/lib/format";
 import { aznFromUsd } from "@/lib/pricing";
@@ -53,6 +53,10 @@ function matchingPlan(plans: CatalogPlan[], dataGb: number, days: number) {
     .sort((left, right) => planDistance(left, dataGb, days) - planDistance(right, dataGb, days))[0];
 }
 
+function money(value: number) {
+  return Math.round(value * 100) / 100;
+}
+
 function guestId() {
   const alphabet = "abcdefghijklmnopqrstuvwxyz23456789";
   let body = "";
@@ -84,12 +88,14 @@ export function GuestCheckout({
   countryCode,
   dataGb,
   days,
+  onPrice,
 }: {
   amountUsd: number;
   planName: string;
   countryCode: string;
   dataGb: number;
   days: number;
+  onPrice?: (usd: number) => void;
 }) {
   const { locale, t } = useI18n();
   const [email, setEmail] = useState("");
@@ -97,7 +103,36 @@ export function GuestCheckout({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [status, setStatus] = useState("");
+  const [floorUsd, setFloorUsd] = useState(0);
+  const chargeUsd = money(Math.max(amountUsd, floorUsd));
   const supportHref = whatsappHref(`${t.supportCta}: ${planName}`);
+
+  useEffect(() => {
+    onPrice?.(chargeUsd);
+  }, [chargeUsd, onPrice]);
+
+  useEffect(() => {
+    let cancelled = false;
+    setFloorUsd(0);
+    (async () => {
+      try {
+        const catalogResponse = await fetch(`${apiUrl}/api/packages?country=${encodeURIComponent(countryCode)}`, {
+          headers: { Accept: "application/json" },
+        });
+        const catalog = (await catalogResponse.json().catch(() => null)) as CatalogPayload | null;
+        const listed = Array.isArray(catalog?.plans) ? catalog.plans : [];
+        const nested = Array.isArray(catalog?.destination?.plans) ? catalog.destination.plans : [];
+        const plans = listed.length ? listed : nested;
+        const retail = Number(matchingPlan(plans, dataGb, days)?.retailPrice);
+        if (!cancelled && Number.isFinite(retail) && retail > amountUsd) setFloorUsd(retail);
+      } catch {
+        // The price printed on the page stays the amount to charge.
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [amountUsd, countryCode, dataGb, days]);
 
   const pay = async () => {
     const address = email.trim().toLowerCase();
@@ -144,7 +179,7 @@ export function GuestCheckout({
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           userId: createAccount ? address : guestId(),
-          amountUsd: retail,
+          amountUsd: money(Math.max(amountUsd, retail)),
           currency: locale === "az" ? "AZN" : "USD",
           locale,
           packageId: match.id,
@@ -196,10 +231,10 @@ export function GuestCheckout({
     >
       <div>
         <p className="text-sm font-bold text-[#F8FAFC]">{t.guest.title}</p>
-        <p className="mt-1 text-2xl font-extrabold text-[#F59E0B]">{formatPrice(amountUsd, locale)}</p>
+        <p className="mt-1 text-2xl font-extrabold text-[#F59E0B]">{formatPrice(chargeUsd, locale)}</p>
         {locale === "az" ? null : (
           <p className="text-sm font-semibold text-[#F8FAFC]">
-            {new Intl.NumberFormat("az-AZ", { style: "currency", currency: "AZN", minimumFractionDigits: 2 }).format(aznFromUsd(amountUsd))}
+            {new Intl.NumberFormat("az-AZ", { style: "currency", currency: "AZN", minimumFractionDigits: 2 }).format(aznFromUsd(chargeUsd))}
           </p>
         )}
         <p className="mt-1 text-sm leading-6 text-[#94A3B8]">{t.guest.lead}</p>
