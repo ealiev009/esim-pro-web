@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useI18n } from "@/components/language";
 import { formatPrice } from "@/lib/format";
+import { aznFromUsd } from "@/lib/pricing";
 import { site, whatsappHref } from "@/lib/site";
 
 const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "https://esimpro-api.onrender.com").replace(/\/$/, "");
@@ -196,6 +197,11 @@ export function GuestCheckout({
       <div>
         <p className="text-sm font-bold text-[#F8FAFC]">{t.guest.title}</p>
         <p className="mt-1 text-2xl font-extrabold text-[#F59E0B]">{formatPrice(amountUsd, locale)}</p>
+        {locale === "az" ? null : (
+          <p className="text-sm font-semibold text-[#F8FAFC]">
+            {new Intl.NumberFormat("az-AZ", { style: "currency", currency: "AZN", minimumFractionDigits: 2 }).format(aznFromUsd(amountUsd))}
+          </p>
+        )}
         <p className="mt-1 text-sm leading-6 text-[#94A3B8]">{t.guest.lead}</p>
       </div>
       <label className="block text-sm font-semibold text-[#F8FAFC]" htmlFor="guest-email">
