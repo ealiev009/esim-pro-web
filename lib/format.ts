@@ -9,6 +9,14 @@ const priceTag: Record<Locale, string> = {
   uz: "uz-UZ",
 };
 
+export function formatAzn(usd: number) {
+  return new Intl.NumberFormat("az-AZ", {
+    style: "currency",
+    currency: "AZN",
+    minimumFractionDigits: 2,
+  }).format(aznFromUsd(usd));
+}
+
 export function formatPrice(value: number, locale: Locale) {
   const azn = locale === "az";
   return new Intl.NumberFormat(priceTag[locale], {

@@ -10,7 +10,7 @@ const links = [
   { href: "/#plans", key: "plans" },
   { href: "/#compatibility", key: "compatibility" },
   { href: "/#how", key: "how" },
-  { href: "/#install", key: "install" },
+  { href: "/setup", key: "install" },
   { href: "/#faq", key: "faq" },
   { href: "/#partners", key: "partners" },
 ] as const;

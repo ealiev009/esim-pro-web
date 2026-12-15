@@ -4,22 +4,27 @@ import { useState } from "react";
 import { useI18n } from "@/components/language";
 import { site } from "@/lib/site";
 
-const buttonClass =
-  "inline-flex min-h-12 max-w-full items-center justify-center gap-2 whitespace-normal rounded-full bg-[#10B981] px-6 py-3 text-center text-sm font-bold leading-5 text-[#08130E] shadow-[0_14px_30px_-14px_rgba(16,185,129,0.7)] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]";
+const buttonClass = {
+  primary:
+    "inline-flex min-h-12 max-w-full items-center justify-center gap-2 whitespace-normal rounded-full bg-[#10B981] px-6 py-3 text-center text-sm font-bold leading-5 text-[#08130E] shadow-[0_14px_30px_-14px_rgba(16,185,129,0.7)] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]",
+  secondary:
+    "inline-flex min-h-12 max-w-full items-center justify-center gap-2 whitespace-normal rounded-full border border-[#25303D] bg-[#171E26] px-5 py-3 text-center text-sm font-semibold leading-5 text-[#F8FAFC] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]",
+};
 
-export function DownloadApk() {
+export function DownloadApk({ variant = "primary" }: { variant?: "primary" | "secondary" }) {
   const { t } = useI18n();
   const [open, setOpen] = useState(false);
+  const className = buttonClass[variant];
 
   return (
     <div className="flex flex-col items-start gap-2">
       {site.apkUrl ? (
-        <a className={buttonClass} href={site.apkUrl}>
+        <a className={className} href={site.apkUrl}>
           <DownloadIcon />
           {t.hero.apk}
         </a>
       ) : (
-        <button type="button" className={buttonClass} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        <button type="button" className={className} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
           <DownloadIcon />
           {t.hero.apk}
         </button>

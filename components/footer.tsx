@@ -30,7 +30,7 @@ export function Footer() {
             <li><Link className="text-[#94A3B8] hover:text-[#10B981]" href="/#plans">{t.nav.plans}</Link></li>
             <li><Link className="text-[#94A3B8] hover:text-[#10B981]" href="/#compatibility">{t.nav.compatibility}</Link></li>
             <li><Link className="text-[#94A3B8] hover:text-[#10B981]" href="/#how">{t.nav.how}</Link></li>
-            <li><Link className="text-[#94A3B8] hover:text-[#10B981]" href="/#install">{t.nav.install}</Link></li>
+            <li><Link className="text-[#94A3B8] hover:text-[#10B981]" href="/setup">{t.nav.install}</Link></li>
             <li><Link className="text-[#94A3B8] hover:text-[#10B981]" href="/#faq">{t.nav.faq}</Link></li>
             <li><Link className="text-[#94A3B8] hover:text-[#10B981]" href="/#partners">{t.nav.partners}</Link></li>
           </ul>

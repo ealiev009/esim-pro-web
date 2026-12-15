@@ -6,7 +6,7 @@ import { DownloadApk } from "@/components/download-apk";
 import { Flag } from "@/components/flag";
 import { GuestCheckout } from "@/components/guest-checkout";
 import { useI18n } from "@/components/language";
-import { formatData, formatDays, formatPrice } from "@/lib/format";
+import { formatAzn, formatData, formatDays, formatPrice } from "@/lib/format";
 import { plans, type Plan, type PlanTier } from "@/lib/plans";
 
 export function Destinations() {
@@ -83,6 +83,12 @@ export function Destinations() {
                     <p className="shrink-0 text-right">
                       <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#E2E8F0]">{t.plans.from}</span>
                       <span className="text-lg font-extrabold text-[#F59E0B]">{formatPrice(plan.priceUsd, locale)}</span>
+                      {locale === "az" ? null : (
+                        <span className="block text-xs font-semibold text-[#F8FAFC]">
+                          {formatAzn(plan.priceUsd)}
+                          <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-wide text-[#E2E8F0]">{t.plans.charged}</span>
+                        </span>
+                      )}
                     </p>
                   </div>
                 </div>
@@ -98,12 +104,17 @@ export function Destinations() {
                         <span className="text-[#F8FAFC]">
                           {formatData(tier.dataGb, locale)} · {formatDays(tier.days, locale)}
                         </span>
-                        <span className="font-extrabold text-[#F59E0B]">{formatPrice(tier.priceUsd, locale)}</span>
+                        <span className="text-right">
+                          <span className="block font-extrabold text-[#F59E0B]">{formatPrice(tier.priceUsd, locale)}</span>
+                          {locale === "az" ? null : (
+                            <span className="block text-xs font-semibold text-[#F8FAFC]">{formatAzn(tier.priceUsd)}</span>
+                          )}
+                        </span>
                       </button>
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs leading-5 text-[#94A3B8]">{t.plans.starts}</p>
+                <p className="mt-3 text-xs leading-5 text-[#94A3B8]">{t.installHelp.sameCountry}</p>
                 <p className="mt-2 break-words text-xs font-semibold uppercase leading-5 tracking-wide text-[#10B981]">{t.plans.cardPay}</p>
                 <button
                   type="button"

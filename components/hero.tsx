@@ -21,8 +21,14 @@ export function Hero() {
             {t.hero.title}
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-8 text-[#94A3B8]">{t.hero.lead}</p>
-          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <DownloadApk />
+          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <a
+              className="inline-flex min-h-12 max-w-full items-center justify-center whitespace-normal rounded-full bg-[#10B981] px-6 py-3 text-center text-sm font-bold leading-5 text-[#08130E] shadow-[0_14px_30px_-14px_rgba(16,185,129,0.7)] transition hover:bg-[#059669] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#10B981]"
+              href="#plans"
+            >
+              {t.hero.choose}
+            </a>
+            <DownloadApk variant="secondary" />
             <a
               className="inline-flex min-h-12 max-w-full items-center justify-center whitespace-normal rounded-full border border-[#25303D] bg-[#171E26] px-5 py-3 text-center text-sm font-semibold leading-5 text-[#F8FAFC]"
               href={whatsappHref(t.supportCta)}
